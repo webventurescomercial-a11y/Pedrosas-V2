@@ -29,21 +29,122 @@ tailwind.config = {
   html { scroll-behavior: smooth; }
   body { font-family: 'Manrope', sans-serif; font-weight: 400; }
   h1,h2,h3,h4 { font-weight: 600; }
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* Scroll reveals: cada direcao entra do seu lado, curva ease-out-expo comum. */
+  .reveal, .reveal-left, .reveal-right, .reveal-zoom, .reveal-pop {
+    transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal       { opacity: 0; transform: translateY(24px); }
+  .reveal-left  { opacity: 0; transform: translateX(-32px); }
+  .reveal-right { opacity: 0; transform: translateX(32px); }
+  .reveal-zoom  { opacity: 0; transform: scale(1.05); }
+  .reveal-pop   { opacity: 0; transform: translateY(16px) scale(.96); }
+  .reveal.is-visible, .reveal-left.is-visible, .reveal-right.is-visible,
+  .reveal-zoom.is-visible, .reveal-pop.is-visible { opacity: 1; transform: none; }
+
+  /* Pulso unico ao entrar no viewport (icones da timeline "Como trabalhamos"). */
+  .pulse-once.is-visible { animation: pulse-ring .6s ease-out; }
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(217,91,32,.45); }
+    100% { box-shadow: 0 0 0 14px rgba(217,91,32,0); }
+  }
+
   .card-hover { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
   .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(43,45,42,.45); }
+
   /* Logo da navbar: versao clara enquanto a barra e transparente sobre a hero escura,
-     versao escura assim que a barra fica solida (o script adiciona/remove .bg-white). */
+     versao escura assim que a barra fica solida (o script adiciona/remove .navbar-solid). */
   #navbar .logo-escuro { display: none; }
   #navbar .logo-claro { display: block; }
-  #navbar.bg-white .logo-escuro { display: block; }
-  #navbar.bg-white .logo-claro { display: none; }
+  #navbar.navbar-solid .logo-escuro { display: block; }
+  #navbar.navbar-solid .logo-claro { display: none; }
+  .navbar-solid {
+    background-color: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgba(43,45,42,.08);
+  }
+
+  /* Sublinhado animado dos links de navegacao. */
+  a.nav-link { position: relative; }
+  a.nav-link::after {
+    content: ''; position: absolute; left: 0; bottom: -4px; width: 100%; height: 2px;
+    background: #D95B20; transform: scaleX(0); transform-origin: left;
+    transition: transform .25s ease;
+  }
+  a.nav-link:hover::after { transform: scaleX(1); }
+
+  /* Menu mobile: abre/fecha deslizando (o "grid" e "lg:hidden" do Tailwind tratam do display). */
+  .menu-collapse { grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .menu-collapse.is-open { grid-template-rows: 1fr; }
+  #menu-btn .icon-close { display: none; }
+  #menu-btn.is-open .icon-menu { display: none; }
+  #menu-btn.is-open .icon-close { display: block; }
+
+  /* Hero: entrada escalonada ao carregar a pagina. */
+  .hero-in { opacity: 0; animation: hero-in .8s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  .hero-in-title { opacity: 0; animation: hero-in-title .9s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes hero-in-title {
+    from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+    to   { opacity: 1; transform: none; filter: blur(0); }
+  }
+  .hero-in-soft { opacity: 0; animation: hero-in-soft .8s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes hero-in-soft { from { opacity: 0; transform: translateY(28px); } to { opacity: .7; transform: none; } }
+
+  /* Fundo vivo do hero: deriva lenta dos circulos e brilho a percorrer o traco diagonal. */
+  .drift-a { animation: drift-a 20s ease-in-out infinite alternate; }
+  .drift-b { animation: drift-b 26s ease-in-out infinite alternate; }
+  .drift-c { animation: drift-c 32s ease-in-out infinite alternate; }
+  @keyframes drift-a { from { transform: translate(0,0) scale(1); } to { transform: translate(24px,-18px) scale(1.08); } }
+  @keyframes drift-b { from { transform: translate(0,0) scale(1); } to { transform: translate(-20px,22px) scale(1.06); } }
+  @keyframes drift-c { from { transform: translate(0,0) scale(1); } to { transform: translate(16px,16px) scale(1.05); } }
+  .shine-line {
+    background: linear-gradient(90deg, rgba(217,91,32,.35) 0%, rgba(217,91,32,.35) 42%, rgba(247,225,211,.95) 50%, rgba(217,91,32,.35) 58%, rgba(217,91,32,.35) 100%);
+    background-size: 300% 100%;
+    animation: shine 9s ease-in-out infinite;
+  }
+  @keyframes shine { 0% { background-position: 200% 0; } 25% { background-position: -100% 0; } 100% { background-position: -100% 0; } }
+
+  /* Botao de WhatsApp: entrada apos o carregamento + lembrete periodico em anel. */
+  .wa-btn { position: relative; animation: wa-in .5s cubic-bezier(.16,1,.3,1) .9s both; }
+  @keyframes wa-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+  .wa-btn::before {
+    content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #25D366;
+    animation: wa-pulse 6s ease-out infinite 2s; pointer-events: none;
+  }
+  .wa-btn:hover::before { animation-play-state: paused; opacity: 0; }
+  @keyframes wa-pulse {
+    0%   { opacity: .55; transform: scale(1); }
+    20%  { opacity: 0; transform: scale(1.9); }
+    100% { opacity: 0; transform: scale(1.9); }
+  }
+
+  /* Formulario de contacto: mensagem de sucesso a deslizar + spinner no botao. */
+  .form-success { grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+  .form-success.is-open { grid-template-rows: 1fr; }
+  .btn-spinner {
+    display: inline-block; width: 16px; height: 16px; margin-right: 8px;
+    border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%;
+    animation: spin .6s linear infinite; vertical-align: -3px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-left, .reveal-right, .reveal-zoom, .reveal-pop {
+      transition: none !important; opacity: 1 !important; transform: none !important;
+    }
+    .hero-in, .hero-in-title, .hero-in-soft { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+    .hero-in-soft { opacity: .7 !important; }
+    .drift-a, .drift-b, .drift-c, .shine-line, .wa-btn, .pulse-once.is-visible, .btn-spinner { animation: none !important; }
+    .wa-btn::before { display: none !important; }
+    .wa-btn { opacity: 1 !important; transform: none !important; }
+  }
 </style>
 </head>
 <body class="bg-white text-carvao antialiased">
 
-<header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 nav-solid bg-white shadow-[0_1px_0_rgba(43,45,42,.08)]">
+<header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 navbar-solid">
   <div class="mx-auto flex h-[76px] max-w-site items-center justify-between px-6 lg:px-10">
     <a href="index.html" class="flex items-center gap-3">
       <img src="assets/logo.png" alt="Pedrosas Informática, Lda." class="logo-escuro h-14 w-auto object-contain" />
@@ -58,12 +159,17 @@ tailwind.config = {
     </nav>
     <div class="flex items-center gap-4">
       <a href="contactos.html" class="rounded-full bg-laranja px-5 py-2.5 text-[15px] text-white transition-colors hover:bg-[#c04d17]" style="font-weight:500">Pedir orçamento</a>
-      <button id="menu-btn" aria-label="Abrir menu" class="nav-link lg:hidden"><i data-lucide="menu" class="h-6 w-6"></i></button>
+      <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false" class="nav-link lg:hidden">
+        <i data-lucide="menu" class="icon-menu h-6 w-6"></i>
+        <i data-lucide="x" class="icon-close h-6 w-6"></i>
+      </button>
     </div>
   </div>
-  <div id="mobile-menu" class="hidden border-t border-black/5 bg-white lg:hidden">
-    <div class="flex flex-col gap-1 px-6 py-4 text-carvao">
-      <a href="index.html" class="py-2 text-[15px]">Início</a><a href="servicos.html" class="py-2 text-[15px]">Serviços</a><a href="empresas.html" class="py-2 text-[15px]">Empresas</a><a href="sobre-nos.html" class="py-2 text-[15px]">Sobre Nós</a><a href="contactos.html" class="py-2 text-[15px]">Contactos</a>
+  <div id="mobile-menu" class="menu-collapse grid border-t border-black/5 bg-white lg:hidden">
+    <div class="overflow-hidden">
+      <div class="flex flex-col gap-1 px-6 py-4 text-carvao">
+        <a href="index.html" class="py-2 text-[15px]">Início</a><a href="servicos.html" class="py-2 text-[15px]">Serviços</a><a href="empresas.html" class="py-2 text-[15px]">Empresas</a><a href="sobre-nos.html" class="py-2 text-[15px]">Sobre Nós</a><a href="contactos.html" class="py-2 text-[15px]">Contactos</a>
+      </div>
     </div>
   </div>
 </header>
@@ -80,65 +186,66 @@ tailwind.config = {
   <section class="py-20">
     <div class="mx-auto max-w-site px-6 lg:px-10">
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="reveal card-hover rounded-2xl border border-black/5 p-7" style="transition-delay:0ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="file-check" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl border border-black/5 p-7 transition-colors hover:border-laranja/25" style="transition-delay:0ms">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="file-check" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Contratos de Assistência</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Implementação, gestão e acompanhamento contínuo à medida da sua operação.</p>
         </div>
-        <div class="reveal card-hover rounded-2xl border border-black/5 p-7" style="transition-delay:50ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="server" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl border border-black/5 p-7 transition-colors hover:border-laranja/25" style="transition-delay:50ms">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="server" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Servidores</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Implementação, gestão e acompanhamento contínuo à medida da sua operação.</p>
         </div>
-        <div class="reveal card-hover rounded-2xl border border-black/5 p-7" style="transition-delay:100ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="cloud" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl border border-black/5 p-7 transition-colors hover:border-laranja/25" style="transition-delay:100ms">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="cloud" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Cloud</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Implementação, gestão e acompanhamento contínuo à medida da sua operação.</p>
         </div>
-        <div class="reveal card-hover rounded-2xl border border-black/5 p-7" style="transition-delay:150ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="layout-dashboard" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl border border-black/5 p-7 transition-colors hover:border-laranja/25" style="transition-delay:150ms">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="layout-dashboard" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Software de Gestão</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Implementação, gestão e acompanhamento contínuo à medida da sua operação.</p>
         </div>
-        <div class="reveal card-hover rounded-2xl border border-black/5 p-7" style="transition-delay:200ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="database-backup" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl border border-black/5 p-7 transition-colors hover:border-laranja/25" style="transition-delay:200ms">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="database-backup" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Backups</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Implementação, gestão e acompanhamento contínuo à medida da sua operação.</p>
         </div>
-        <div class="reveal card-hover rounded-2xl border border-black/5 p-7" style="transition-delay:250ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="activity" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl border border-black/5 p-7 transition-colors hover:border-laranja/25" style="transition-delay:250ms">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="activity" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Monitorização</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Implementação, gestão e acompanhamento contínuo à medida da sua operação.</p>
         </div>
-        <div class="reveal card-hover rounded-2xl border border-black/5 p-7" style="transition-delay:300ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="network" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl border border-black/5 p-7 transition-colors hover:border-laranja/25" style="transition-delay:300ms">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="network" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Redes</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Implementação, gestão e acompanhamento contínuo à medida da sua operação.</p>
         </div>
-        <div class="reveal card-hover rounded-2xl border border-black/5 p-7" style="transition-delay:350ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="monitor" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl border border-black/5 p-7 transition-colors hover:border-laranja/25" style="transition-delay:350ms">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="monitor" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Equipamentos</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Implementação, gestão e acompanhamento contínuo à medida da sua operação.</p>
         </div>
       </div>
       <div class="mt-16 grid items-center gap-12 rounded-3xl bg-bege p-8 lg:grid-cols-2 lg:p-12">
-        <div class="reveal">
+        <div class="reveal-left">
           <h2 class="text-[28px] leading-tight lg:text-[34px]">Contratos de assistência à medida</h2>
           <p class="mt-4 leading-relaxed text-carvao/75">Escolha o nível de suporte que faz sentido para a sua empresa: horas mensais, tempos de resposta acordados e manutenção preventiva agendada.</p>
-          <a href="contactos.html" class="mt-7 inline-flex items-center gap-2 rounded-full bg-laranja px-7 py-3 text-[15px] text-white transition-colors hover:bg-[#c04d17]" style="font-weight:500">Solicitar proposta <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <a href="contactos.html" class="group mt-7 inline-flex items-center gap-2 rounded-full bg-laranja px-7 py-3 text-[15px] text-white transition-colors hover:bg-[#c04d17]" style="font-weight:500">Solicitar proposta <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
         </div>
-        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80" alt="Reunião de trabalho com equipa técnica" loading="lazy" class="reveal h-80 w-full rounded-2xl object-cover" />
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80" alt="Reunião de trabalho com equipa técnica" loading="lazy" class="reveal-right h-80 w-full rounded-2xl object-cover" />
       </div>
     </div>
   </section>
 
-  <section class="bg-laranja py-16 text-white">
-    <div class="mx-auto flex max-w-site flex-col items-center gap-6 px-6 text-center lg:flex-row lg:justify-between lg:px-10 lg:text-left">
-      <div>
+  <section class="relative overflow-hidden bg-laranja py-16 text-white">
+    <div aria-hidden="true" class="drift-a pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white opacity-[0.06] blur-2xl"></div>
+    <div class="relative mx-auto flex max-w-site flex-col items-center gap-6 px-6 text-center lg:flex-row lg:justify-between lg:px-10 lg:text-left">
+      <div class="reveal-left">
         <h2 class="text-[28px] lg:text-[34px]">Precisa de apoio técnico?</h2>
         <p class="mt-2 text-white/85">Estamos prontos para ajudar.</p>
       </div>
-      <a href="contactos.html" class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] text-laranja transition-transform hover:scale-[1.03]" style="font-weight:500">Pedir orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      <a href="contactos.html" class="reveal-right group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] text-laranja transition-transform hover:scale-[1.03]" style="font-weight:500">Pedir orçamento <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
     </div>
   </section>
 </main>
@@ -151,7 +258,7 @@ tailwind.config = {
           <img src="assets/logo-branco.png" alt="Pedrosas Informática, Lda." class="h-20 w-auto object-contain" />
         </div>
         <p class="mt-4 max-w-xs text-sm leading-relaxed">Soluções informáticas para empresas desde 1998. Consultoria, infraestrutura e assistência técnica de proximidade.</p>
-        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-laranja hover:text-laranja"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-laranja hover:bg-laranja hover:text-white"><i data-lucide="facebook" class="h-4 w-4"></i></a>
       </div>
       <div>
         <h4 class="text-sm uppercase tracking-wider text-white">Navegação</h4>
@@ -192,7 +299,7 @@ tailwind.config = {
 <!-- Botao flutuante de WhatsApp. NOTA: numero de exemplo, substituir pelo real. -->
 <a href="https://wa.me/351253000000" target="_blank" rel="noopener"
    aria-label="Falar connosco no WhatsApp"
-   class="fixed bottom-6 right-6 z-[100] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-6px_rgba(37,211,102,.6)] transition-transform duration-300 hover:scale-110">
+   class="wa-btn fixed bottom-6 right-6 z-[100] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-6px_rgba(37,211,102,.6)] transition-transform duration-300 hover:scale-110">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-7 w-7"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.465 3.488"/></svg>
 </a>
 
@@ -200,15 +307,49 @@ tailwind.config = {
 <script>
   lucide.createIcons();
   document.getElementById('year').textContent = new Date().getFullYear();
+
   var mb = document.getElementById('menu-btn');
-  if (mb) mb.addEventListener('click', function(){ document.getElementById('mobile-menu').classList.toggle('hidden'); });
+  var mm = document.getElementById('mobile-menu');
+  if (mb && mm) {
+    mb.addEventListener('click', function(){
+      var open = mm.classList.toggle('is-open');
+      mb.classList.toggle('is-open', open);
+      mb.setAttribute('aria-expanded', open);
+    });
+  }
 
   document.querySelectorAll('.nav-link').forEach(function(l){ l.classList.add('text-carvao'); });
 
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom, .reveal-pop, .pulse-once').forEach(function(el){ io.observe(el); });
+
+  // Contagem animada das metricas (ex: pagina Sobre Nos).
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var start = parseFloat(el.getAttribute('data-start') || '0');
+    if (reduceMotion) { el.textContent = target + suffix; return; }
+    var duration = 1400, t0 = null;
+    function tick(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var value = Math.round(start + (target - start) * eased);
+      el.textContent = value + (p >= 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    counters.forEach(function(el){ cio.observe(el); });
+  }
 </script>
 </body>
 </html>

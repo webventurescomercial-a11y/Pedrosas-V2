@@ -29,16 +29,117 @@ tailwind.config = {
   html { scroll-behavior: smooth; }
   body { font-family: 'Manrope', sans-serif; font-weight: 400; }
   h1,h2,h3,h4 { font-weight: 600; }
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* Scroll reveals: cada direcao entra do seu lado, curva ease-out-expo comum. */
+  .reveal, .reveal-left, .reveal-right, .reveal-zoom, .reveal-pop {
+    transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal       { opacity: 0; transform: translateY(24px); }
+  .reveal-left  { opacity: 0; transform: translateX(-32px); }
+  .reveal-right { opacity: 0; transform: translateX(32px); }
+  .reveal-zoom  { opacity: 0; transform: scale(1.05); }
+  .reveal-pop   { opacity: 0; transform: translateY(16px) scale(.96); }
+  .reveal.is-visible, .reveal-left.is-visible, .reveal-right.is-visible,
+  .reveal-zoom.is-visible, .reveal-pop.is-visible { opacity: 1; transform: none; }
+
+  /* Pulso unico ao entrar no viewport (icones da timeline "Como trabalhamos"). */
+  .pulse-once.is-visible { animation: pulse-ring .6s ease-out; }
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(217,91,32,.45); }
+    100% { box-shadow: 0 0 0 14px rgba(217,91,32,0); }
+  }
+
   .card-hover { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
   .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(43,45,42,.45); }
+
   /* Logo da navbar: versao clara enquanto a barra e transparente sobre a hero escura,
-     versao escura assim que a barra fica solida (o script adiciona/remove .bg-white). */
+     versao escura assim que a barra fica solida (o script adiciona/remove .navbar-solid). */
   #navbar .logo-escuro { display: none; }
   #navbar .logo-claro { display: block; }
-  #navbar.bg-white .logo-escuro { display: block; }
-  #navbar.bg-white .logo-claro { display: none; }
+  #navbar.navbar-solid .logo-escuro { display: block; }
+  #navbar.navbar-solid .logo-claro { display: none; }
+  .navbar-solid {
+    background-color: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgba(43,45,42,.08);
+  }
+
+  /* Sublinhado animado dos links de navegacao. */
+  a.nav-link { position: relative; }
+  a.nav-link::after {
+    content: ''; position: absolute; left: 0; bottom: -4px; width: 100%; height: 2px;
+    background: #D95B20; transform: scaleX(0); transform-origin: left;
+    transition: transform .25s ease;
+  }
+  a.nav-link:hover::after { transform: scaleX(1); }
+
+  /* Menu mobile: abre/fecha deslizando (o "grid" e "lg:hidden" do Tailwind tratam do display). */
+  .menu-collapse { grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .menu-collapse.is-open { grid-template-rows: 1fr; }
+  #menu-btn .icon-close { display: none; }
+  #menu-btn.is-open .icon-menu { display: none; }
+  #menu-btn.is-open .icon-close { display: block; }
+
+  /* Hero: entrada escalonada ao carregar a pagina. */
+  .hero-in { opacity: 0; animation: hero-in .8s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  .hero-in-title { opacity: 0; animation: hero-in-title .9s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes hero-in-title {
+    from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+    to   { opacity: 1; transform: none; filter: blur(0); }
+  }
+  .hero-in-soft { opacity: 0; animation: hero-in-soft .8s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes hero-in-soft { from { opacity: 0; transform: translateY(28px); } to { opacity: .7; transform: none; } }
+
+  /* Fundo vivo do hero: deriva lenta dos circulos e brilho a percorrer o traco diagonal. */
+  .drift-a { animation: drift-a 20s ease-in-out infinite alternate; }
+  .drift-b { animation: drift-b 26s ease-in-out infinite alternate; }
+  .drift-c { animation: drift-c 32s ease-in-out infinite alternate; }
+  @keyframes drift-a { from { transform: translate(0,0) scale(1); } to { transform: translate(24px,-18px) scale(1.08); } }
+  @keyframes drift-b { from { transform: translate(0,0) scale(1); } to { transform: translate(-20px,22px) scale(1.06); } }
+  @keyframes drift-c { from { transform: translate(0,0) scale(1); } to { transform: translate(16px,16px) scale(1.05); } }
+  .shine-line {
+    background: linear-gradient(90deg, rgba(217,91,32,.35) 0%, rgba(217,91,32,.35) 42%, rgba(247,225,211,.95) 50%, rgba(217,91,32,.35) 58%, rgba(217,91,32,.35) 100%);
+    background-size: 300% 100%;
+    animation: shine 9s ease-in-out infinite;
+  }
+  @keyframes shine { 0% { background-position: 200% 0; } 25% { background-position: -100% 0; } 100% { background-position: -100% 0; } }
+
+  /* Botao de WhatsApp: entrada apos o carregamento + lembrete periodico em anel. */
+  .wa-btn { position: relative; animation: wa-in .5s cubic-bezier(.16,1,.3,1) .9s both; }
+  @keyframes wa-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+  .wa-btn::before {
+    content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #25D366;
+    animation: wa-pulse 6s ease-out infinite 2s; pointer-events: none;
+  }
+  .wa-btn:hover::before { animation-play-state: paused; opacity: 0; }
+  @keyframes wa-pulse {
+    0%   { opacity: .55; transform: scale(1); }
+    20%  { opacity: 0; transform: scale(1.9); }
+    100% { opacity: 0; transform: scale(1.9); }
+  }
+
+  /* Formulario de contacto: mensagem de sucesso a deslizar + spinner no botao. */
+  .form-success { grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+  .form-success.is-open { grid-template-rows: 1fr; }
+  .btn-spinner {
+    display: inline-block; width: 16px; height: 16px; margin-right: 8px;
+    border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%;
+    animation: spin .6s linear infinite; vertical-align: -3px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-left, .reveal-right, .reveal-zoom, .reveal-pop {
+      transition: none !important; opacity: 1 !important; transform: none !important;
+    }
+    .hero-in, .hero-in-title, .hero-in-soft { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+    .hero-in-soft { opacity: .7 !important; }
+    .drift-a, .drift-b, .drift-c, .shine-line, .wa-btn, .pulse-once.is-visible, .btn-spinner { animation: none !important; }
+    .wa-btn::before { display: none !important; }
+    .wa-btn { opacity: 1 !important; transform: none !important; }
+  }
 </style>
 </head>
 <body class="bg-white text-carvao antialiased">
@@ -58,12 +159,17 @@ tailwind.config = {
     </nav>
     <div class="flex items-center gap-4">
       <a href="contactos.html" class="rounded-full bg-laranja px-5 py-2.5 text-[15px] text-white transition-colors hover:bg-[#c04d17]" style="font-weight:500">Pedir orçamento</a>
-      <button id="menu-btn" aria-label="Abrir menu" class="nav-link lg:hidden"><i data-lucide="menu" class="h-6 w-6"></i></button>
+      <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false" class="nav-link lg:hidden">
+        <i data-lucide="menu" class="icon-menu h-6 w-6"></i>
+        <i data-lucide="x" class="icon-close h-6 w-6"></i>
+      </button>
     </div>
   </div>
-  <div id="mobile-menu" class="hidden border-t border-black/5 bg-white lg:hidden">
-    <div class="flex flex-col gap-1 px-6 py-4 text-carvao">
-      <a href="index.html" class="py-2 text-[15px]">Início</a><a href="servicos.html" class="py-2 text-[15px]">Serviços</a><a href="empresas.html" class="py-2 text-[15px]">Empresas</a><a href="sobre-nos.html" class="py-2 text-[15px]">Sobre Nós</a><a href="contactos.html" class="py-2 text-[15px]">Contactos</a>
+  <div id="mobile-menu" class="menu-collapse grid border-t border-black/5 bg-white lg:hidden">
+    <div class="overflow-hidden">
+      <div class="flex flex-col gap-1 px-6 py-4 text-carvao">
+        <a href="index.html" class="py-2 text-[15px]">Início</a><a href="servicos.html" class="py-2 text-[15px]">Serviços</a><a href="empresas.html" class="py-2 text-[15px]">Empresas</a><a href="sobre-nos.html" class="py-2 text-[15px]">Sobre Nós</a><a href="contactos.html" class="py-2 text-[15px]">Contactos</a>
+      </div>
     </div>
   </div>
 </header>
@@ -71,21 +177,21 @@ tailwind.config = {
 <main>
   <section class="relative flex min-h-screen items-center overflow-hidden bg-escuro pt-[76px] text-white">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-      <div class="absolute -left-32 top-10 h-[420px] w-[420px] rounded-full bg-laranja opacity-[0.12] blur-3xl"></div>
-      <div class="absolute -right-24 bottom-[-120px] h-[380px] w-[380px] rounded-full bg-laranja opacity-[0.09] blur-3xl"></div>
-      <div class="absolute left-1/2 top-1/3 h-[300px] w-[300px] -translate-x-1/2 rounded-full opacity-[0.07] blur-3xl" style="background:#F2C9A8"></div>
-      <div class="absolute right-[8%] top-[-140px] h-[520px] w-[2px] bg-laranja opacity-[0.35]" style="transform:rotate(38deg)"></div>
+      <div class="drift-a absolute -left-32 top-10 h-[420px] w-[420px] rounded-full bg-laranja opacity-[0.12] blur-3xl"></div>
+      <div class="drift-b absolute -right-24 bottom-[-120px] h-[380px] w-[380px] rounded-full bg-laranja opacity-[0.09] blur-3xl"></div>
+      <div class="drift-c absolute left-1/2 top-1/3 h-[300px] w-[300px] -translate-x-1/2 rounded-full opacity-[0.07] blur-3xl" style="background:#F2C9A8"></div>
+      <div class="shine-line absolute right-[8%] top-[-140px] h-[520px] w-[2px] opacity-[0.6]" style="transform:rotate(38deg)"></div>
       <div class="absolute right-[14%] top-[-180px] h-[560px] w-[26px] bg-laranja opacity-[0.07] blur-sm" style="transform:rotate(38deg)"></div>
     </div>
     <div class="relative mx-auto w-full max-w-site px-6 py-12 text-center lg:px-10">
-      <p class="text-[14px] tracking-[0.14em] text-[#E7A874]" style="font-weight:500">Desde 1998 a apoiar empresas</p>
-      <h1 class="mx-auto mt-5 max-w-[700px] text-[38px] leading-[1.08] sm:text-[48px] lg:text-[60px]">Soluções informáticas para empresas desde 1998.</h1>
-      <p class="mx-auto mt-6 max-w-[500px] text-[18px] leading-relaxed text-white/70">Consultoria, servidores, software de gestão, assistência técnica e segurança de dados para garantir uma infraestrutura informática segura e eficiente.</p>
-      <div class="mt-10 flex flex-wrap items-center justify-center" style="gap:20px">
-        <a href="contactos.html" class="inline-flex items-center gap-2 rounded-full bg-laranja px-7 py-3.5 text-[16px] text-white transition-colors hover:bg-[#c04d17]" style="font-weight:500">Pedir orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-        <a href="servicos.html" class="inline-flex items-center gap-2 px-2 py-3.5 text-[16px] text-white/85 transition-colors hover:text-white" style="font-weight:500">Ver serviços <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      <p class="hero-in text-[14px] tracking-[0.14em] text-[#E7A874]" style="font-weight:500">Desde 1998 a apoiar empresas</p>
+      <h1 class="hero-in-title mx-auto mt-5 max-w-[700px] text-[38px] leading-[1.08] sm:text-[48px] lg:text-[60px]" style="animation-delay:.1s">Soluções informáticas para empresas desde 1998.</h1>
+      <p class="hero-in mx-auto mt-6 max-w-[500px] text-[18px] leading-relaxed text-white/70" style="animation-delay:.22s">Consultoria, servidores, software de gestão, assistência técnica e segurança de dados para garantir uma infraestrutura informática segura e eficiente.</p>
+      <div class="hero-in mt-10 flex flex-wrap items-center justify-center" style="gap:20px; animation-delay:.34s">
+        <a href="contactos.html" class="group inline-flex items-center gap-2 rounded-full bg-laranja px-7 py-3.5 text-[16px] text-white transition-colors hover:bg-[#c04d17]" style="font-weight:500">Pedir orçamento <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
+        <a href="servicos.html" class="group inline-flex items-center gap-2 px-2 py-3.5 text-[16px] text-white/85 transition-colors hover:text-white" style="font-weight:500">Ver serviços <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
       </div>
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[14px] text-white opacity-70">
+      <div class="hero-in-soft mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[14px] text-white" style="animation-delay:.46s">
         <span class="inline-flex items-center gap-2"><i data-lucide="check" class="h-4 w-4"></i>Desde 1998</span>
         <span class="inline-flex items-center gap-2"><i data-lucide="check" class="h-4 w-4"></i>Laboratório próprio</span>
         <span class="inline-flex items-center gap-2"><i data-lucide="check" class="h-4 w-4"></i>Suporte técnico especializado</span>
@@ -96,13 +202,13 @@ tailwind.config = {
   <section class="bg-bege py-24">
     <div class="mx-auto max-w-site px-6 lg:px-10">
       <div class="grid items-center gap-14 lg:grid-cols-2">
-        <div class="reveal">
+        <div class="reveal-left">
           <p class="text-sm uppercase tracking-[0.14em] text-laranja" style="font-weight:500">Quem somos</p>
           <h2 class="mt-4 max-w-xl text-[32px] leading-tight lg:text-[40px]">Mais de duas décadas a apoiar empresas com soluções tecnológicas.</h2>
           <p class="mt-6 max-w-xl leading-relaxed text-carvao/75">Desde 1998 que acompanhamos empresas de todas as dimensões na escolha, instalação e manutenção da sua infraestrutura informática. Conhecemos os nossos clientes pelo nome e respondemos com rapidez. Trabalhamos com proximidade, transparência e soluções pensadas para durar.</p>
-          <a href="sobre-nos.html" class="mt-8 inline-flex items-center gap-2 rounded-full bg-carvao px-6 py-3 text-[15px] text-white transition-colors hover:bg-black" style="font-weight:500">Conheça a Pedrosas <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <a href="sobre-nos.html" class="group mt-8 inline-flex items-center gap-2 rounded-full bg-carvao px-6 py-3 text-[15px] text-white transition-colors hover:bg-black" style="font-weight:500">Conheça a Pedrosas <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
         </div>
-        <div class="reveal">
+        <div class="reveal-right">
           <img src="assets/Entrada.jpg" alt="Receção da Pedrosas Informática" loading="lazy" class="h-[420px] w-full rounded-3xl object-cover shadow-[0_30px_60px_-30px_rgba(43,45,42,.5)]" />
         </div>
       </div>
@@ -110,23 +216,23 @@ tailwind.config = {
       <div class="mt-20 border-t border-carvao/10 pt-16">
         <h3 class="reveal text-center text-[26px] leading-tight lg:text-[32px]">Porque escolher a Pedrosas?</h3>
         <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="reveal card-hover rounded-2xl border border-black/5 bg-white p-7" style="transition-delay:0ms">
-            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="award" class="h-5 w-5"></i></span>
+          <div class="group reveal card-hover rounded-2xl border border-black/5 bg-white p-7 transition-colors hover:border-laranja/25" style="transition-delay:0ms">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="award" class="h-5 w-5"></i></span>
             <h4 class="mt-5 text-[18px]">28 anos de experiência</h4>
             <p class="mt-2 text-sm leading-relaxed text-carvao/70">Um percurso contínuo desde 1998 ao serviço do tecido empresarial.</p>
           </div>
-          <div class="reveal card-hover rounded-2xl border border-black/5 bg-white p-7" style="transition-delay:70ms">
-            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="zap" class="h-5 w-5"></i></span>
+          <div class="group reveal card-hover rounded-2xl border border-black/5 bg-white p-7 transition-colors hover:border-laranja/25" style="transition-delay:70ms">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="zap" class="h-5 w-5"></i></span>
             <h4 class="mt-5 text-[18px]">Assistência rápida</h4>
             <p class="mt-2 text-sm leading-relaxed text-carvao/70">Resposta ágil, remota ou no local, para minimizar paragens.</p>
           </div>
-          <div class="reveal card-hover rounded-2xl border border-black/5 bg-white p-7" style="transition-delay:140ms">
-            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="layers" class="h-5 w-5"></i></span>
+          <div class="group reveal card-hover rounded-2xl border border-black/5 bg-white p-7 transition-colors hover:border-laranja/25" style="transition-delay:140ms">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="layers" class="h-5 w-5"></i></span>
             <h4 class="mt-5 text-[18px]">Soluções completas</h4>
             <p class="mt-2 text-sm leading-relaxed text-carvao/70">Hardware, software, redes e segurança com um único interlocutor.</p>
           </div>
-          <div class="reveal card-hover rounded-2xl border border-black/5 bg-white p-7" style="transition-delay:210ms">
-            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="users" class="h-5 w-5"></i></span>
+          <div class="group reveal card-hover rounded-2xl border border-black/5 bg-white p-7 transition-colors hover:border-laranja/25" style="transition-delay:210ms">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="users" class="h-5 w-5"></i></span>
             <h4 class="mt-5 text-[18px]">Acompanhamento personalizado</h4>
             <p class="mt-2 text-sm leading-relaxed text-carvao/70">Um técnico que conhece a sua empresa e a sua infraestrutura.</p>
           </div>
@@ -142,72 +248,72 @@ tailwind.config = {
         <p class="mt-4 leading-relaxed text-carvao/70">Soluções completas para manter a sua infraestrutura informática segura, eficiente e preparada para crescer.</p>
       </div>
       <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <article class="reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white" style="transition-delay:0ms">
-        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Consultoria Técnica" loading="lazy" class="h-44 w-full object-cover" />
+      <article class="group reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white transition-colors hover:border-laranja/25" style="transition-delay:0ms">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Consultoria Técnica" loading="lazy" class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div class="p-6">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="compass" class="h-5 w-5"></i></span>
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="compass" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-lg">Consultoria Técnica</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Análise da infraestrutura e recomendações claras para decidir com confiança.</p>
-          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
         </div>
       </article>
-      <article class="reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white" style="transition-delay:60ms">
-        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80" alt="Soluções Cliente/Servidor" loading="lazy" class="h-44 w-full object-cover" />
+      <article class="group reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white transition-colors hover:border-laranja/25" style="transition-delay:60ms">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80" alt="Soluções Cliente/Servidor" loading="lazy" class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div class="p-6">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="server" class="h-5 w-5"></i></span>
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="server" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-lg">Soluções Cliente/Servidor</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Instalação e gestão de servidores e postos de trabalho em rede.</p>
-          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
         </div>
       </article>
-      <article class="reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white" style="transition-delay:120ms">
-        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80" alt="Software de Gestão" loading="lazy" class="h-44 w-full object-cover" />
+      <article class="group reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white transition-colors hover:border-laranja/25" style="transition-delay:120ms">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80" alt="Software de Gestão" loading="lazy" class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div class="p-6">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="layout-dashboard" class="h-5 w-5"></i></span>
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="layout-dashboard" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-lg">Software de Gestão</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Implementação, migração e apoio em software de faturação e gestão.</p>
-          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
         </div>
       </article>
-      <article class="reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white" style="transition-delay:180ms">
-        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Equipamentos Profissionais" loading="lazy" class="h-44 w-full object-cover" />
+      <article class="group reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white transition-colors hover:border-laranja/25" style="transition-delay:180ms">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Equipamentos Profissionais" loading="lazy" class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div class="p-6">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="monitor" class="h-5 w-5"></i></span>
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="monitor" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-lg">Equipamentos Profissionais</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Fornecimento de computadores, servidores e periféricos para empresas.</p>
-          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
         </div>
       </article>
-      <article class="reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white" style="transition-delay:240ms">
-        <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1200&q=80" alt="Reparação de Equipamentos" loading="lazy" class="h-44 w-full object-cover" />
+      <article class="group reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white transition-colors hover:border-laranja/25" style="transition-delay:240ms">
+        <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1200&q=80" alt="Reparação de Equipamentos" loading="lazy" class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div class="p-6">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="wrench" class="h-5 w-5"></i></span>
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="wrench" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-lg">Reparação de Equipamentos</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Laboratório próprio para diagnóstico e reparação rápida de hardware.</p>
-          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
         </div>
       </article>
-      <article class="reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white" style="transition-delay:300ms">
-        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80" alt="Assistência Técnica" loading="lazy" class="h-44 w-full object-cover" />
+      <article class="group reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white transition-colors hover:border-laranja/25" style="transition-delay:300ms">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80" alt="Assistência Técnica" loading="lazy" class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div class="p-6">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="life-buoy" class="h-5 w-5"></i></span>
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="life-buoy" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-lg">Assistência Técnica</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Suporte remoto e presencial com tempos de resposta acordados.</p>
-          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
         </div>
       </article>
-      <article class="reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white" style="transition-delay:360ms">
-        <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1200&q=80" alt="Segurança de Dados" loading="lazy" class="h-44 w-full object-cover" />
+      <article class="group reveal card-hover overflow-hidden rounded-2xl border border-black/5 bg-white transition-colors hover:border-laranja/25" style="transition-delay:360ms">
+        <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1200&q=80" alt="Segurança de Dados" loading="lazy" class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div class="p-6">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-lg">Segurança de Dados</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Backups, antivírus e políticas de proteção contra perda de dados.</p>
-          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <a href="servicos.html" class="mt-4 inline-flex items-center gap-1.5 text-sm text-laranja transition-colors hover:text-[#c04d17]" style="font-weight:500">Saber mais <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
         </div>
       </article>
       </div>
       <div class="mt-12 text-center">
-        <a href="servicos.html" class="inline-flex items-center gap-2 rounded-full border border-carvao/20 px-7 py-3 text-[15px] transition-colors hover:border-laranja hover:text-laranja" style="font-weight:500">Ver todos os serviços <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        <a href="servicos.html" class="group inline-flex items-center gap-2 rounded-full border border-carvao/20 px-7 py-3 text-[15px] transition-colors hover:border-laranja hover:text-laranja" style="font-weight:500">Ver todos os serviços <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
       </div>
     </div>
   </section>
@@ -219,32 +325,32 @@ tailwind.config = {
         <h2 class="mt-4 text-[32px] leading-tight lg:text-[40px]">Um processo simples e eficiente</h2>
       </div>
       <div class="mt-14 flex flex-col items-stretch gap-4 lg:flex-row lg:items-center">
-        <div class="reveal flex-1 rounded-2xl border border-black/5 bg-white p-6 text-center" style="transition-delay:0ms">
-          <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="phone-call" class="h-5 w-5"></i></span>
+        <div class="reveal-pop flex-1 rounded-2xl border border-black/5 bg-white p-6 text-center" style="transition-delay:0ms">
+          <span class="pulse-once mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="phone-call" class="h-5 w-5"></i></span>
           <p class="mt-4 text-sm text-carvao/50">Passo 1</p>
           <h3 class="mt-1 text-[17px]">Contacto</h3>
         </div>
-        <i data-lucide="arrow-right" class="mx-auto h-5 w-5 rotate-90 text-laranja lg:rotate-0"></i>
-        <div class="reveal flex-1 rounded-2xl border border-black/5 bg-white p-6 text-center" style="transition-delay:80ms">
-          <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="search" class="h-5 w-5"></i></span>
+        <i data-lucide="arrow-right" class="reveal mx-auto h-5 w-5 rotate-90 text-laranja lg:rotate-0" style="transition-delay:60ms"></i>
+        <div class="reveal-pop flex-1 rounded-2xl border border-black/5 bg-white p-6 text-center" style="transition-delay:120ms">
+          <span class="pulse-once mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="search" class="h-5 w-5"></i></span>
           <p class="mt-4 text-sm text-carvao/50">Passo 2</p>
           <h3 class="mt-1 text-[17px]">Diagnóstico</h3>
         </div>
-        <i data-lucide="arrow-right" class="mx-auto h-5 w-5 rotate-90 text-laranja lg:rotate-0"></i>
-        <div class="reveal flex-1 rounded-2xl border border-black/5 bg-white p-6 text-center" style="transition-delay:160ms">
-          <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="file-text" class="h-5 w-5"></i></span>
+        <i data-lucide="arrow-right" class="reveal mx-auto h-5 w-5 rotate-90 text-laranja lg:rotate-0" style="transition-delay:180ms"></i>
+        <div class="reveal-pop flex-1 rounded-2xl border border-black/5 bg-white p-6 text-center" style="transition-delay:240ms">
+          <span class="pulse-once mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="file-text" class="h-5 w-5"></i></span>
           <p class="mt-4 text-sm text-carvao/50">Passo 3</p>
           <h3 class="mt-1 text-[17px]">Proposta</h3>
         </div>
-        <i data-lucide="arrow-right" class="mx-auto h-5 w-5 rotate-90 text-laranja lg:rotate-0"></i>
-        <div class="reveal flex-1 rounded-2xl border border-black/5 bg-white p-6 text-center" style="transition-delay:240ms">
-          <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="settings" class="h-5 w-5"></i></span>
+        <i data-lucide="arrow-right" class="reveal mx-auto h-5 w-5 rotate-90 text-laranja lg:rotate-0" style="transition-delay:300ms"></i>
+        <div class="reveal-pop flex-1 rounded-2xl border border-black/5 bg-white p-6 text-center" style="transition-delay:360ms">
+          <span class="pulse-once mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="settings" class="h-5 w-5"></i></span>
           <p class="mt-4 text-sm text-carvao/50">Passo 4</p>
           <h3 class="mt-1 text-[17px]">Implementação</h3>
         </div>
-        <i data-lucide="arrow-right" class="mx-auto h-5 w-5 rotate-90 text-laranja lg:rotate-0"></i>
-        <div class="reveal flex-1 rounded-2xl border border-black/5 bg-white p-6 text-center" style="transition-delay:320ms">
-          <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="life-buoy" class="h-5 w-5"></i></span>
+        <i data-lucide="arrow-right" class="reveal mx-auto h-5 w-5 rotate-90 text-laranja lg:rotate-0" style="transition-delay:420ms"></i>
+        <div class="reveal-pop flex-1 rounded-2xl border border-black/5 bg-white p-6 text-center" style="transition-delay:480ms">
+          <span class="pulse-once mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="life-buoy" class="h-5 w-5"></i></span>
           <p class="mt-4 text-sm text-carvao/50">Passo 5</p>
           <h3 class="mt-1 text-[17px]">Acompanhamento Técnico</h3>
         </div>
@@ -259,36 +365,36 @@ tailwind.config = {
         <p class="mt-4 leading-relaxed text-carvao/75">Da infraestrutura ao software do dia a dia, tratamos de tudo para que a sua equipa se concentre no negócio.</p>
       </div>
       <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:0ms">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="file-check" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:0ms">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="file-check" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-[17px]">Contratos de Assistência</h3>
         </div>
-        <div class="reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:50ms">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="server" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:50ms">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="server" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-[17px]">Servidores</h3>
         </div>
-        <div class="reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:100ms">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="cloud" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:100ms">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="cloud" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-[17px]">Cloud</h3>
         </div>
-        <div class="reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:150ms">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="layout-dashboard" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:150ms">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="layout-dashboard" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-[17px]">Software de Gestão</h3>
         </div>
-        <div class="reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:200ms">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="database-backup" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:200ms">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="database-backup" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-[17px]">Backups</h3>
         </div>
-        <div class="reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:250ms">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="activity" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:250ms">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="activity" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-[17px]">Monitorização</h3>
         </div>
-        <div class="reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:300ms">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="network" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:300ms">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="network" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-[17px]">Redes</h3>
         </div>
-        <div class="reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:350ms">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja"><i data-lucide="monitor" class="h-5 w-5"></i></span>
+        <div class="group reveal card-hover rounded-2xl bg-white p-6" style="transition-delay:350ms">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="monitor" class="h-5 w-5"></i></span>
           <h3 class="mt-4 text-[17px]">Equipamentos</h3>
         </div>
       </div>
@@ -324,13 +430,14 @@ tailwind.config = {
     </div>
   </section>
 
-  <section class="bg-laranja py-16 text-white">
-    <div class="mx-auto flex max-w-site flex-col items-center gap-6 px-6 text-center lg:flex-row lg:justify-between lg:px-10 lg:text-left">
-      <div>
+  <section class="relative overflow-hidden bg-laranja py-16 text-white">
+    <div aria-hidden="true" class="drift-a pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white opacity-[0.06] blur-2xl"></div>
+    <div class="relative mx-auto flex max-w-site flex-col items-center gap-6 px-6 text-center lg:flex-row lg:justify-between lg:px-10 lg:text-left">
+      <div class="reveal-left">
         <h2 class="text-[28px] lg:text-[34px]">Precisa de apoio técnico?</h2>
         <p class="mt-2 text-white/85">Estamos prontos para ajudar.</p>
       </div>
-      <a href="contactos.html" class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] text-laranja transition-transform hover:scale-[1.03]" style="font-weight:500">Pedir orçamento <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      <a href="contactos.html" class="reveal-right group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] text-laranja transition-transform hover:scale-[1.03]" style="font-weight:500">Pedir orçamento <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
     </div>
   </section>
 
@@ -349,17 +456,22 @@ tailwind.config = {
           <li class="flex gap-3"><i data-lucide="clock" class="mt-0.5 h-5 w-5 text-laranja"></i>Seg–Sex · 09h00–18h00</li>
         </ul>
       </div>
-      <form class="reveal rounded-3xl bg-bege p-8" onsubmit="event.preventDefault(); this.reset(); alert('Obrigado! Entraremos em contacto brevemente.');">
-        <label class="block text-sm" style="font-weight:500">Nome
-          <input required type="text" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] outline-none focus:border-laranja" style="font-weight:400" />
+      <form class="reveal rounded-3xl bg-bege p-8" onsubmit="return handleContactSubmit(event, this)">
+        <label class="block text-sm transition-colors focus-within:text-laranja" style="font-weight:500">Nome
+          <input required type="text" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] outline-none transition-shadow focus:border-laranja focus:ring-4 focus:ring-laranja/15" style="font-weight:400" />
         </label>
-        <label class="mt-5 block text-sm" style="font-weight:500">Email
-          <input required type="email" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] outline-none focus:border-laranja" style="font-weight:400" />
+        <label class="mt-5 block text-sm transition-colors focus-within:text-laranja" style="font-weight:500">Email
+          <input required type="email" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] outline-none transition-shadow focus:border-laranja focus:ring-4 focus:ring-laranja/15" style="font-weight:400" />
         </label>
-        <label class="mt-5 block text-sm" style="font-weight:500">Mensagem
-          <textarea required rows="5" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] outline-none focus:border-laranja" style="font-weight:400"></textarea>
+        <label class="mt-5 block text-sm transition-colors focus-within:text-laranja" style="font-weight:500">Mensagem
+          <textarea required rows="5" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] outline-none transition-shadow focus:border-laranja focus:ring-4 focus:ring-laranja/15" style="font-weight:400"></textarea>
         </label>
-        <button type="submit" class="mt-6 w-full rounded-full bg-laranja px-6 py-3.5 text-[15px] text-white transition-colors hover:bg-[#c04d17]" style="font-weight:500">Enviar</button>
+        <button type="submit" class="mt-6 w-full rounded-full bg-laranja px-6 py-3.5 text-[15px] text-white transition-colors hover:bg-[#c04d17] disabled:opacity-70" style="font-weight:500"><span class="btn-label">Enviar</span></button>
+        <div class="form-success grid">
+          <div class="overflow-hidden">
+            <p class="mt-4 flex items-center gap-2 text-sm text-laranja" style="font-weight:500"><i data-lucide="check" class="h-4 w-4"></i>Pedido enviado! Entraremos em contacto brevemente.</p>
+          </div>
+        </div>
       </form>
     </div>
   </section>
@@ -373,7 +485,7 @@ tailwind.config = {
           <img src="assets/logo-branco.png" alt="Pedrosas Informática, Lda." class="h-20 w-auto object-contain" />
         </div>
         <p class="mt-4 max-w-xs text-sm leading-relaxed">Soluções informáticas para empresas desde 1998. Consultoria, infraestrutura e assistência técnica de proximidade.</p>
-        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-laranja hover:text-laranja"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-laranja hover:bg-laranja hover:text-white"><i data-lucide="facebook" class="h-4 w-4"></i></a>
       </div>
       <div>
         <h4 class="text-sm uppercase tracking-wider text-white">Navegação</h4>
@@ -414,7 +526,7 @@ tailwind.config = {
 <!-- Botao flutuante de WhatsApp. NOTA: numero de exemplo, substituir pelo real. -->
 <a href="https://wa.me/351253000000" target="_blank" rel="noopener"
    aria-label="Falar connosco no WhatsApp"
-   class="fixed bottom-6 right-6 z-[100] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-6px_rgba(37,211,102,.6)] transition-transform duration-300 hover:scale-110">
+   class="wa-btn fixed bottom-6 right-6 z-[100] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-6px_rgba(37,211,102,.6)] transition-transform duration-300 hover:scale-110">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-7 w-7"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.465 3.488"/></svg>
 </a>
 
@@ -422,15 +534,22 @@ tailwind.config = {
 <script>
   lucide.createIcons();
   document.getElementById('year').textContent = new Date().getFullYear();
+
   var mb = document.getElementById('menu-btn');
-  if (mb) mb.addEventListener('click', function(){ document.getElementById('mobile-menu').classList.toggle('hidden'); });
+  var mm = document.getElementById('mobile-menu');
+  if (mb && mm) {
+    mb.addEventListener('click', function(){
+      var open = mm.classList.toggle('is-open');
+      mb.classList.toggle('is-open', open);
+      mb.setAttribute('aria-expanded', open);
+    });
+  }
 
   var nav = document.getElementById('navbar');
   var links = document.querySelectorAll('.nav-link');
   function onScroll(){
     var solid = window.scrollY > 20;
-    nav.classList.toggle('bg-white', solid);
-    nav.classList.toggle('shadow-[0_1px_0_rgba(43,45,42,.08)]', solid);
+    nav.classList.toggle('navbar-solid', solid);
     links.forEach(function(l){
       l.classList.toggle('text-white', !solid);
       l.classList.toggle('text-carvao', solid);
@@ -441,7 +560,51 @@ tailwind.config = {
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom, .reveal-pop, .pulse-once').forEach(function(el){ io.observe(el); });
+
+  // Contagem animada das metricas (ex: pagina Sobre Nos).
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var start = parseFloat(el.getAttribute('data-start') || '0');
+    if (reduceMotion) { el.textContent = target + suffix; return; }
+    var duration = 1400, t0 = null;
+    function tick(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var value = Math.round(start + (target - start) * eased);
+      el.textContent = value + (p >= 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    counters.forEach(function(el){ cio.observe(el); });
+  }
+
+  // Feedback animado do formulario de contacto (sem backend: simula o envio).
+  function handleContactSubmit(evt, form){
+    evt.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    var label = btn.querySelector('.btn-label');
+    var success = form.querySelector('.form-success');
+    btn.disabled = true;
+    label.innerHTML = '<span class="btn-spinner"></span>A enviar…';
+    setTimeout(function(){
+      label.textContent = 'Enviar';
+      btn.disabled = false;
+      form.reset();
+      success.classList.add('is-open');
+      setTimeout(function(){ success.classList.remove('is-open'); }, 4000);
+    }, 900);
+    return false;
+  }
 </script>
 </body>
 </html>
