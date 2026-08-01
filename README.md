@@ -104,3 +104,32 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+---
+
+## Estrutura do projeto
+
+Site estático puro — HTML5 + Tailwind CSS via CDN, sem framework JavaScript, sem build step.
+
+```
+index.html        Homepage
+servicos.html     Serviços
+empresas.html     Soluções para Empresas
+sobre-nos.html    Sobre Nós
+contactos.html    Contactos
+favicon.ico
+robots.txt
+assets/           Imagens da empresa (logo, fotografia)
+```
+
+Cada página é autónoma e inclui a navbar, o footer e o `tailwind.config` inline
+(paleta `laranja`/`carvao`/`bege`/`escuro` e tipografia Manrope). Os ícones vêm
+da Lucide via CDN e as animações usam JavaScript vanilla inline.
+
+### Como executar localmente
+
+Basta abrir `index.html` no browser, ou servir a pasta:
+
+```bash
+python -m http.server 8000
+```
