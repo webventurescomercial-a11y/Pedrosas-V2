@@ -2,6 +2,13 @@
 logs
 *.log
 
+# Tailwind standalone CLI binary (downloaded, not committed)
+tools/
+
+# Video original do hero (~26 MB) - fica so localmente como copia-mestra.
+# O site serve a versao comprimida (assets/fundo-hero.mp4, ~3.6 MB), essa sim commitada.
+assets/fundo-hero-original.mp4
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

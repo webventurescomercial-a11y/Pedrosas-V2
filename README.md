@@ -109,26 +109,51 @@ npm run dev
 
 ## Estrutura do projeto
 
-Site estático puro — HTML5 + Tailwind CSS via CDN, sem framework JavaScript, sem build step.
+Site estático — HTML5 + Tailwind CSS, sem framework JavaScript, sem Node/npm. O
+resultado final continua a ser 5 ficheiros HTML simples na raiz do projeto;
+apenas passaram a ser **gerados** a partir de partials partilhados em vez de
+copiados à mão em cada ficheiro.
 
 ```
-index.html        Homepage
-servicos.html     Serviços
-empresas.html     Soluções para Empresas
-sobre-nos.html    Sobre Nós
-contactos.html    Contactos
-favicon.ico
-robots.txt
-assets/           Imagens da empresa (logo, fotografia)
+index.html, servicos.html, empresas.html,   Ficheiros finais (gerados por build.ps1,
+sobre-nos.html, contactos.html              não editar diretamente)
+sitemap.xml, robots.txt, favicon.ico
+assets/                                     Imagens da empresa (logo, fotografia) + assets/css/site.css (CSS compilado)
+src/
+  template.html                             Esqueleto de página com marcadores {{...}}
+  input.css                                 Diretivas Tailwind + tema (@theme) + CSS custom (animações, etc.)
+  partials/                                 Navbar, footer, botão WhatsApp, scripts e JSON-LD partilhados por todas as páginas
+  pages/*.content.html                      Conteúdo `<main>` específico de cada página
+build.ps1                                   Script de build (assembla as páginas + compila o CSS)
+tools/tailwindcss.exe                       CLI standalone do Tailwind (não commitado — ver abaixo)
 ```
 
-Cada página é autónoma e inclui a navbar, o footer e o `tailwind.config` inline
-(paleta `laranja`/`carvao`/`bege`/`escuro` e tipografia Manrope). Os ícones vêm
-da Lucide via CDN e as animações usam JavaScript vanilla inline.
+### Como editar o site
+
+**Não editar diretamente** `index.html`, `servicos.html`, etc. — são gerados e
+serão sobrescritos no próximo build. Editar antes:
+
+- conteúdo de uma página → `src/pages/<pagina>.content.html`
+- navbar, footer, botão WhatsApp ou dados estruturados (JSON-LD) → `src/partials/`
+- cores, tipografia ou animações → `src/input.css`
+
+Depois de editar, correr o build:
+
+```powershell
+.\build.ps1
+```
+
+Isto regenera os 5 ficheiros HTML e recompila `assets/css/site.css`. Não é
+necessário Node, npm nem nenhuma instalação além do binário standalone do
+Tailwind CLI em `tools/tailwindcss.exe` (não está no repositório por ser um
+binário grande — descarregar de
+https://github.com/tailwindlabs/tailwindcss/releases, ficheiro
+`tailwindcss-windows-x64.exe`, renomear para `tailwindcss.exe` e colocar em
+`tools/`).
 
 ### Como executar localmente
 
-Basta abrir `index.html` no browser, ou servir a pasta:
+Depois do build, basta abrir `index.html` no browser, ou servir a pasta:
 
 ```bash
 python -m http.server 8000

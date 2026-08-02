@@ -1,0 +1,29 @@
+<header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300{{NAVBAR_CLASS}}">
+  <div class="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between px-6 lg:px-10">
+    <a href="index.html" class="flex items-center gap-3">
+      <img src="assets/logo.png" alt="Pedrosas Informática, Lda." class="logo-escuro h-16 w-auto object-contain" />
+      <img src="assets/logo-branco.png" alt="Pedrosas Informática, Lda." class="logo-claro h-16 w-auto object-contain" />
+    </a>
+    <nav class="hidden items-center gap-8 lg:flex">
+      <a href="index.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Início</a>
+      <a href="servicos.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Serviços</a>
+      <a href="empresas.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Empresas</a>
+      <a href="sobre-nos.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Sobre Nós</a>
+      <a href="contactos.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Contactos</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="contactos.html" class="shiny-cta rounded-full px-5 py-2.5 text-[15px]" style="font-weight:500"><span>Pedir orçamento</span></a>
+      <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false" class="nav-link lg:hidden">
+        <i data-lucide="menu" class="icon-menu h-6 w-6"></i>
+        <i data-lucide="x" class="icon-close h-6 w-6"></i>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="menu-collapse grid border-t border-black/5 bg-white lg:hidden">
+    <div class="overflow-hidden">
+      <div class="flex flex-col gap-1 px-6 py-4 text-carvao">
+        <a href="index.html" class="py-2 text-[15px]">Início</a><a href="servicos.html" class="py-2 text-[15px]">Serviços</a><a href="empresas.html" class="py-2 text-[15px]">Empresas</a><a href="sobre-nos.html" class="py-2 text-[15px]">Sobre Nós</a><a href="contactos.html" class="py-2 text-[15px]">Contactos</a>
+      </div>
+    </div>
+  </div>
+</header>

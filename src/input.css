@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+  --color-laranja: #D95B20;
+  --color-carvao: #2B2D2A;
+  --color-bege: #F7E1D3;
+  --color-escuro: #141210;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Manrope', sans-serif; font-weight: 400; }
+h1,h2,h3,h4 { font-weight: 600; }
+
+/* Scroll reveals: cada direcao entra do seu lado, curva ease-out-expo comum. */
+.reveal, .reveal-left, .reveal-right, .reveal-zoom, .reveal-pop {
+  transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+.reveal       { opacity: 0; transform: translateY(24px); }
+.reveal-left  { opacity: 0; transform: translateX(-32px); }
+.reveal-right { opacity: 0; transform: translateX(32px); }
+.reveal-zoom  { opacity: 0; transform: scale(1.05); }
+.reveal-pop   { opacity: 0; transform: translateY(16px) scale(.96); }
+.reveal.is-visible, .reveal-left.is-visible, .reveal-right.is-visible,
+.reveal-zoom.is-visible, .reveal-pop.is-visible { opacity: 1; transform: none; }
+
+/* Pulso unico ao entrar no viewport (icones da timeline "Como trabalhamos"). */
+.pulse-once.is-visible { animation: pulse-ring .6s ease-out; }
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(217,91,32,.45); }
+  100% { box-shadow: 0 0 0 14px rgba(217,91,32,0); }
+}
+
+.card-hover { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(43,45,42,.45); }
+
+/* Cards de servico full-bleed (homepage): imagem a preencher o cartao, gradiente escuro
+   a emergir do fundo para dar legibilidade ao texto sobreposto. Camada extra que
+   intensifica ligeiramente ao hover, em vez de recalcular o gradiente base. */
+.service-photo-card { box-shadow: 0 18px 40px -26px rgba(20,18,16,.6); }
+.service-card-gradient {
+  background: linear-gradient(to top, rgba(20,18,16,.95) 0%, rgba(20,18,16,.6) 40%, rgba(20,18,16,0) 72%);
+}
+.service-card-gradient-hover {
+  background: linear-gradient(to top, rgba(20,18,16,.5) 0%, rgba(20,18,16,0) 60%);
+}
+
+/* Logo da navbar: versao clara enquanto a barra e transparente sobre a hero escura,
+   versao escura assim que a barra fica solida (o script adiciona/remove .navbar-solid). */
+#navbar .logo-escuro { display: none; }
+#navbar .logo-claro { display: block; }
+#navbar.navbar-solid .logo-escuro { display: block; }
+#navbar.navbar-solid .logo-claro { display: none; }
+.navbar-solid {
+  background-color: rgba(255,255,255,.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(43,45,42,.08);
+}
+
+/* Sublinhado animado dos links de navegacao. */
+a.nav-link { position: relative; }
+a.nav-link::after {
+  content: ''; position: absolute; left: 0; bottom: -4px; width: 100%; height: 2px;
+  background: #D95B20; transform: scaleX(0); transform-origin: left;
+  transition: transform .25s ease;
+}
+a.nav-link:hover::after { transform: scaleX(1); }
+
+/* Menu mobile: abre/fecha deslizando (o "grid" e "lg:hidden" do Tailwind tratam do display). */
+.menu-collapse { grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.menu-collapse.is-open { grid-template-rows: 1fr; }
+#menu-btn .icon-close { display: none; }
+#menu-btn.is-open .icon-menu { display: none; }
+#menu-btn.is-open .icon-close { display: block; }
+
+/* Hero: entrada escalonada ao carregar a pagina. */
+.hero-in { opacity: 0; animation: hero-in .8s cubic-bezier(.16,1,.3,1) forwards; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.hero-in-title { opacity: 0; animation: hero-in-title .9s cubic-bezier(.16,1,.3,1) forwards; }
+@keyframes hero-in-title {
+  from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+.hero-in-soft { opacity: 0; animation: hero-in-soft .8s cubic-bezier(.16,1,.3,1) forwards; }
+@keyframes hero-in-soft { from { opacity: 0; transform: translateY(28px); } to { opacity: .7; transform: none; } }
+
+/* Fundo do hero: video em loop com overlay escuro por cima. Enquanto o video nao esta
+   pronto fica invisivel e o bg-escuro da seccao (#141210) serve de placeholder. */
+.hero-video { opacity: 0; transition: opacity 1s ease; }
+.hero-video.is-ready { opacity: 1; }
+/* Overlay base a 62% + reforco radial na zona do texto. */
+.hero-overlay {
+  background-color: rgba(20,18,16,.62);
+  background-image: radial-gradient(ellipse 75% 65% at 50% 48%, rgba(20,18,16,.5) 0%, rgba(20,18,16,.18) 70%, rgba(20,18,16,0) 100%);
+}
+/* Sombra suave no texto do hero: o video tem planos claros (o laboratorio, a
+   sinaletica da parede) onde so o overlay nao garantia contraste. Assim mantem-se
+   o video visivel em vez de o escurecer ainda mais. */
+.hero-copy { text-shadow: 0 2px 14px rgba(20,18,16,.55); }
+
+/* Em desktop o video substitui a imagem; em mobile (<768px) o video nem chega a
+   carregar (ver script) e a fotografia real da empresa serve de fundo. */
+.hero-fallback { display: none; }
+@media (max-width: 767px) {
+  .hero-video { display: none; }
+  .hero-fallback { display: block; }
+  /* Em mobile o object-fit:cover amplia muito a foto e a sinaletica da parede fica
+     enorme atras do texto. Escurecer nao chega (parede branca + letras pretas mantem
+     muito contraste), por isso desfoca-se a foto: passa a textura de fundo em vez de
+     competir com o texto. O scale evita bordas transparentes causadas pelo blur. */
+  .hero-fallback {
+    filter: blur(5px);
+    transform: scale(1.08);
+  }
+  .hero-overlay {
+    background-color: rgba(20,18,16,.78);
+    background-image: none;
+  }
+}
+
+/* Botao de WhatsApp: entrada apos o carregamento + lembrete periodico em anel. */
+.wa-btn { position: relative; animation: wa-in .5s cubic-bezier(.16,1,.3,1) .9s both; }
+@keyframes wa-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+.wa-btn::before {
+  content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #25D366;
+  animation: wa-pulse 6s ease-out infinite 2s; pointer-events: none;
+}
+.wa-btn:hover::before { animation-play-state: paused; opacity: 0; }
+@keyframes wa-pulse {
+  0%   { opacity: .55; transform: scale(1); }
+  20%  { opacity: 0; transform: scale(1.9); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+/* Formulario de contacto: mensagem de sucesso a deslizar + spinner no botao. */
+.form-success { grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+.form-success.is-open { grid-template-rows: 1fr; }
+.btn-spinner {
+  display: inline-block; width: 16px; height: 16px; margin-right: 8px;
+  border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%;
+  animation: spin .6s linear infinite; vertical-align: -3px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Shiny CTA: botao "Pedir orcamento" (navbar + hero). Borda em conic-gradient animada
+   via @property, padrao de pontos subtil e shimmer interno no texto (span::before). */
+@property --gradient-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --gradient-angle-offset {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --gradient-percent {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 6%;
+}
+@property --gradient-shine {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #F0A882;
+}
+
+.shiny-cta {
+  --shiny-cta-bg: var(--color-escuro);
+  --shiny-cta-bg-subtle: var(--color-carvao);
+  --shiny-cta-fg: #ffffff;
+  --shiny-cta-highlight: var(--color-laranja);
+  --shiny-cta-highlight-subtle: #F0A882;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--shiny-cta-fg);
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
+    conic-gradient(
+      from calc(var(--gradient-angle) + var(--gradient-angle-offset)),
+      transparent 0%,
+      var(--shiny-cta-highlight) var(--gradient-percent),
+      var(--gradient-shine) calc(var(--gradient-percent) * 2),
+      var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
+      transparent calc(var(--gradient-percent) * 4),
+      transparent 100%
+    ) border-box;
+  animation: gradient-angle 6s linear infinite;
+  transition: --gradient-percent .4s ease;
+}
+.shiny-cta:hover, .shiny-cta:focus-visible {
+  animation-duration: 1.8s;
+  --gradient-percent: 14%;
+}
+
+.shiny-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: radial-gradient(circle, rgba(255,255,255,.5) 1px, transparent 1px);
+  background-size: 10px 10px;
+  opacity: .1;
+  animation: breathe 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.shiny-cta:hover::before { opacity: .2; }
+
+.shiny-cta span { position: relative; display: inline-block; overflow: hidden; }
+.shiny-cta span::before {
+  content: '';
+  position: absolute;
+  inset: -30% -60%;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.7) 45%, var(--shiny-cta-highlight-subtle) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: shimmer 3.2s ease-in-out infinite;
+  animation-play-state: paused;
+  pointer-events: none;
+}
+.shiny-cta:hover span::before,
+.shiny-cta:focus-visible span::before {
+  animation-play-state: running;
+}
+
+@keyframes gradient-angle { to { --gradient-angle: 360deg; } }
+@keyframes shimmer {
+  0%        { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(120%); }
+}
+@keyframes breathe {
+  0%, 100% { opacity: .1; }
+  50%      { opacity: .22; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-cta,
+  .shiny-cta::before,
+  .shiny-cta span::before { animation: none !important; }
+  .reveal, .reveal-left, .reveal-right, .reveal-zoom, .reveal-pop {
+    transition: none !important; opacity: 1 !important; transform: none !important;
+  }
+  .hero-in, .hero-in-title, .hero-in-soft { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .hero-in-soft { opacity: .7 !important; }
+  .wa-btn, .pulse-once.is-visible, .btn-spinner { animation: none !important; }
+  /* Sem video para quem pediu menos movimento: fica a fotografia fixa. */
+  .hero-video { display: none !important; }
+  .hero-fallback { display: block !important; }
+  .wa-btn::before { display: none !important; }
+  .wa-btn { opacity: 1 !important; transform: none !important; }
+}

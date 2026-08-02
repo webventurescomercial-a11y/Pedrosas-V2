@@ -1,0 +1,11 @@
+  var nav = document.getElementById('navbar');
+  var links = document.querySelectorAll('.nav-link');
+  function onScroll(){
+    var solid = window.scrollY > 20;
+    nav.classList.toggle('navbar-solid', solid);
+    links.forEach(function(l){
+      l.classList.toggle('text-white', !solid);
+      l.classList.toggle('text-carvao', solid);
+    });
+  }
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });

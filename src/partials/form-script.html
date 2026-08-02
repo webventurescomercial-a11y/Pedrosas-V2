@@ -1,0 +1,18 @@
+
+  // Feedback animado do formulario de contacto (sem backend: simula o envio).
+  function handleContactSubmit(evt, form){
+    evt.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    var label = btn.querySelector('.btn-label');
+    var success = form.querySelector('.form-success');
+    btn.disabled = true;
+    label.innerHTML = '<span class="btn-spinner"></span>A enviar…';
+    setTimeout(function(){
+      label.textContent = 'Enviar';
+      btn.disabled = false;
+      form.reset();
+      success.classList.add('is-open');
+      setTimeout(function(){ success.classList.remove('is-open'); }, 4000);
+    }, 900);
+    return false;
+  }
