@@ -1,4 +1,4 @@
-  <section class="bg-bege pt-36 pb-16">
+  <section class="bg-bege pt-28 pb-12 sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
     <div class="mx-auto max-w-[1280px] px-6 lg:px-10">
       <p class="text-sm uppercase tracking-[0.14em] text-laranja" style="font-weight:500">Contactos</p>
       <h1 class="mt-4 max-w-3xl text-[36px] leading-tight lg:text-[48px]">Vamos falar sobre a sua infraestrutura.</h1>
@@ -6,11 +6,13 @@
     </div>
   </section>
 
-  <section class="py-20">
-    <div class="mx-auto grid max-w-[1280px] gap-12 px-6 lg:grid-cols-2 lg:px-10">
-      <div class="reveal">
+  <section class="py-12 sm:py-16 lg:py-20">
+    <div class="mx-auto grid max-w-[1280px] gap-10 px-6 sm:gap-12 lg:grid-cols-2 lg:px-10">
+      <!-- order-2 em mobile: quem chega aqui pelo CTA "Pedir orçamento" tinha de passar
+           por ~550px de mapa e lista de contactos antes de ver o formulario. -->
+      <div class="reveal order-2 lg:order-1">
         <div class="overflow-hidden rounded-2xl border border-black/5">
-          <iframe title="Mapa da Pedrosas Informática" class="h-80 w-full" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-9.0697%2C38.9017%2C-9.0197%2C38.9317&layer=mapnik&marker=38.9167%2C-9.0447"></iframe>
+          <iframe title="Mapa da Pedrosas Informática" class="h-64 w-full sm:h-80" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-9.0697%2C38.9017%2C-9.0197%2C38.9317&layer=mapnik&marker=38.9167%2C-9.0447"></iframe>
         </div>
         <ul class="mt-8 space-y-4 text-[15px] text-carvao/80">
           <li class="flex gap-3"><i data-lucide="map-pin" class="mt-0.5 h-5 w-5 text-laranja"></i>R. 1º de Maio 27, 2615-322 Alverca do Ribatejo</li>
@@ -19,21 +21,24 @@
           <li class="flex gap-3"><i data-lucide="clock" class="mt-0.5 h-5 w-5 text-laranja"></i>Seg–Sex · 09h00–18h00</li>
         </ul>
       </div>
-      <form class="reveal rounded-3xl bg-bege p-8" onsubmit="return handleContactSubmit(event, this)">
+      <!-- Campos a 16px em mobile: abaixo disso o Safari do iOS amplia o viewport ao focar
+           o campo. O name/autocomplete activam o preenchimento automatico do telemovel. -->
+      <form class="reveal order-1 rounded-3xl bg-bege p-6 sm:p-8 lg:order-2" onsubmit="return handleContactSubmit(event, this)">
         <h2 class="text-[24px]">Pedir orçamento</h2>
         <label class="mt-6 block text-sm transition-colors focus-within:text-laranja" style="font-weight:500">Nome
-          <input required type="text" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] outline-none transition-shadow focus:border-laranja focus:ring-4 focus:ring-laranja/15" style="font-weight:400" />
+          <input required type="text" name="nome" autocomplete="name" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[16px] outline-none transition-shadow focus:border-laranja focus:ring-4 focus:ring-laranja/15 sm:text-[15px]" style="font-weight:400" />
         </label>
         <label class="mt-5 block text-sm transition-colors focus-within:text-laranja" style="font-weight:500">Email
-          <input required type="email" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] outline-none transition-shadow focus:border-laranja focus:ring-4 focus:ring-laranja/15" style="font-weight:400" />
+          <input required type="email" name="email" autocomplete="email" inputmode="email" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[16px] outline-none transition-shadow focus:border-laranja focus:ring-4 focus:ring-laranja/15 sm:text-[15px]" style="font-weight:400" />
         </label>
         <label class="mt-5 block text-sm transition-colors focus-within:text-laranja" style="font-weight:500">Telefone
-          <input type="tel" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] outline-none transition-shadow focus:border-laranja focus:ring-4 focus:ring-laranja/15" style="font-weight:400" />
+          <input type="tel" name="telefone" autocomplete="tel" inputmode="tel" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[16px] outline-none transition-shadow focus:border-laranja focus:ring-4 focus:ring-laranja/15 sm:text-[15px]" style="font-weight:400" />
         </label>
         <label class="mt-5 block text-sm transition-colors focus-within:text-laranja" style="font-weight:500">Mensagem
-          <textarea required rows="5" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] outline-none transition-shadow focus:border-laranja focus:ring-4 focus:ring-laranja/15" style="font-weight:400"></textarea>
+          <textarea required rows="5" name="mensagem" class="mt-2 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[16px] outline-none transition-shadow focus:border-laranja focus:ring-4 focus:ring-laranja/15 sm:text-[15px]" style="font-weight:400"></textarea>
         </label>
-        <button type="submit" class="mt-6 w-full rounded-full bg-laranja px-6 py-3.5 text-[15px] text-white transition-colors hover:bg-[#c04d17] disabled:opacity-70" style="font-weight:500"><span class="btn-label">Enviar</span></button>
+        <!-- mb-16 em mobile: o botao fixo de WhatsApp tapava o canto direito deste botao. -->
+        <button type="submit" class="mt-6 mb-16 w-full rounded-full bg-laranja px-6 py-3.5 text-[15px] text-white transition-colors hover:bg-[#c04d17] disabled:opacity-70 sm:mb-0" style="font-weight:500"><span class="btn-label">Enviar</span></button>
         <div class="form-success grid">
           <div class="overflow-hidden">
             <p class="mt-4 flex items-center gap-2 text-sm text-laranja" style="font-weight:500"><i data-lucide="check" class="h-4 w-4"></i>Pedido enviado! Entraremos em contacto brevemente.</p>
@@ -43,7 +48,7 @@
     </div>
   </section>
 
-  <section class="relative overflow-hidden bg-laranja py-16 text-white">
+  <section class="relative overflow-hidden bg-laranja py-12 text-white sm:py-16">
     <div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white opacity-[0.06] blur-2xl"></div>
     <div class="relative mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-6 text-center lg:flex-row lg:justify-between lg:px-10 lg:text-left">
       <div class="reveal-left">

@@ -5,11 +5,28 @@
 
   var mb = document.getElementById('menu-btn');
   var mm = document.getElementById('mobile-menu');
+  var navEl = document.getElementById('navbar');
   if (mb && mm) {
-    mb.addEventListener('click', function(){
-      var open = mm.classList.toggle('is-open');
+    function setMenu(open){
+      mm.classList.toggle('is-open', open);
       mb.classList.toggle('is-open', open);
       mb.setAttribute('aria-expanded', open);
+      mb.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      // O painel do menu e sempre branco. Na homepage a barra so fica solida a partir
+      // de 20px de scroll, por isso abrir o menu no topo deixava um rectangulo branco
+      // suspenso sob uma barra transparente. Enquanto o menu esta aberto forcamos a
+      // barra a solida; ao fechar, devolvemos o estado que corresponde ao scroll atual.
+      if (navEl) {
+        if (open) navEl.classList.add('navbar-solid');
+        else if (typeof onScroll === 'function') onScroll();
+      }
+    }
+    mb.addEventListener('click', function(){ setMenu(!mm.classList.contains('is-open')); });
+    document.addEventListener('click', function(e){
+      if (mm.classList.contains('is-open') && !e.target.closest('#navbar')) setMenu(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && mm.classList.contains('is-open')) { setMenu(false); mb.focus(); }
     });
   }
 

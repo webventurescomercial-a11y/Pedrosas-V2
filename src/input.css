@@ -8,7 +8,11 @@
   --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
+/* overflow-x:clip (e nao :hidden) no html: corta o transbordo lateral sem criar um
+   contexto de scroll novo, por isso nao quebra o scroll-behavior:smooth nem eventuais
+   position:sticky. Rede de seguranca — a causa raiz (reveals horizontais) esta tratada
+   mais abaixo, na media query dos reveals. */
+html { scroll-behavior: smooth; overflow-x: clip; }
 body { font-family: 'Manrope', sans-serif; font-weight: 400; }
 h1,h2,h3,h4 { font-weight: 600; }
 
@@ -23,6 +27,15 @@ h1,h2,h3,h4 { font-weight: 600; }
 .reveal-pop   { opacity: 0; transform: translateY(16px) scale(.96); }
 .reveal.is-visible, .reveal-left.is-visible, .reveal-right.is-visible,
 .reveal-zoom.is-visible, .reveal-pop.is-visible { opacity: 1; transform: none; }
+
+/* Abaixo de lg as colunas empilham e ocupam a largura toda, por isso o translateX(32px)
+   do .reveal-right empurrava o bloco 32px para la da margem de 24px (px-6) e criava
+   8px de scroll horizontal na pagina inteira enquanto o elemento estava por revelar.
+   Em mobile os reveals passam todos a vertical: sem transbordo e menos movimento
+   lateral, que em ecra estreito e desagradavel. */
+@media (max-width: 1023px) {
+  .reveal-left, .reveal-right { transform: translateY(24px); }
+}
 
 /* Pulso unico ao entrar no viewport (icones da timeline "Como trabalhamos"). */
 .pulse-once.is-visible { animation: pulse-ring .6s ease-out; }
@@ -119,18 +132,32 @@ a.nav-link:hover::after { transform: scaleX(1); }
   }
 }
 
-/* Botao de WhatsApp: entrada apos o carregamento + lembrete periodico em anel. */
-.wa-btn { position: relative; animation: wa-in .5s cubic-bezier(.16,1,.3,1) .9s both; }
+/* Botao de WhatsApp: entrada apos o carregamento + lembrete periodico em anel.
+   O bottom e definido aqui (e nao por classe Tailwind) para poder somar a safe area
+   do iPhone: com bottom:24px "seco" a base do botao caia dentro da zona do home
+   indicator. Em mobile sobe mais 40px para nao tapar o botao "Enviar" dos formularios,
+   que e w-full e portanto chega ao canto inferior direito. */
+.wa-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  animation: wa-in .5s cubic-bezier(.16,1,.3,1) .9s both;
+}
+@media (min-width: 640px) {
+  .wa-btn { bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+}
 @keyframes wa-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
 .wa-btn::before {
   content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #25D366;
   animation: wa-pulse 6s ease-out infinite 2s; pointer-events: none;
 }
 .wa-btn:hover::before { animation-play-state: paused; opacity: 0; }
+/* scale reduzido de 1.9 para 1.5: a 1.9 o anel (106px) saia do ecra pela direita e
+   metade da animacao ficava cortada. */
 @keyframes wa-pulse {
   0%   { opacity: .55; transform: scale(1); }
-  20%  { opacity: 0; transform: scale(1.9); }
-  100% { opacity: 0; transform: scale(1.9); }
+  20%  { opacity: 0; transform: scale(1.5); }
+  100% { opacity: 0; transform: scale(1.5); }
 }
 
 /* Formulario de contacto: mensagem de sucesso a deslizar + spinner no botao. */
@@ -236,6 +263,37 @@ a.nav-link:hover::after { transform: scaleX(1); }
   50%      { opacity: .22; }
 }
 
+/* Faixas de testemunhos com marquee horizontal infinito (CSS puro, sem JS de animacao). */
+.marquee-mask {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+          mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+/* Em mobile a janela e de ~327px: um desvanecimento de 15% comia ~49px de cada lado
+   e cortava metade dos cartoes laterais. A 8% fica em ~26px. */
+@media (max-width: 1023px) {
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}
+.marquee-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation-name: marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.marquee-track-reverse { animation-direction: reverse; }
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .shiny-cta,
   .shiny-cta::before,
@@ -251,4 +309,6 @@ a.nav-link:hover::after { transform: scaleX(1); }
   .hero-fallback { display: block !important; }
   .wa-btn::before { display: none !important; }
   .wa-btn { opacity: 1 !important; transform: none !important; }
+  .marquee-track { animation: none !important; }
+  .marquee-mask { overflow: auto; -webkit-mask-image: none; mask-image: none; }
 }

@@ -2,7 +2,8 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#141210" />
 <title>Sobre Nós | Pedrosas Informática</title>
 <meta name="description" content="Fundada em 1998, a Pedrosas Informática apoia empresas portuguesas com soluções tecnológicas de proximidade." />
 <meta property="og:title" content="Sobre Nós | Pedrosas Informática" />
@@ -51,10 +52,13 @@
 <body class="bg-white text-carvao antialiased">
 
 <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 navbar-solid">
-  <div class="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between px-6 lg:px-10">
+  <div class="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-10">
+    <!-- Logo a h-11 em mobile (~85px de largura com o racio 1.93 do ficheiro): a h-16
+         ocupava ~123px e, somado ao CTA e ao botao de menu, a barra deixava de caber
+         em ecras de 360px. -->
     <a href="index.html" class="flex items-center gap-3">
-      <img src="assets/logo.png" alt="Pedrosas Informática, Lda." class="logo-escuro h-16 w-auto object-contain" />
-      <img src="assets/logo-branco.png" alt="Pedrosas Informática, Lda." class="logo-claro h-16 w-auto object-contain" />
+      <img src="assets/logo.png" alt="Pedrosas Informática, Lda." class="logo-escuro h-11 w-auto object-contain sm:h-14 lg:h-16" />
+      <img src="assets/logo-branco.png" alt="Pedrosas Informática, Lda." class="logo-claro h-11 w-auto object-contain sm:h-14 lg:h-16" />
     </a>
     <nav class="hidden items-center gap-8 lg:flex">
       <a href="index.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Início</a>
@@ -63,9 +67,11 @@
       <a href="sobre-nos.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Sobre Nós</a>
       <a href="contactos.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Contactos</a>
     </nav>
-    <div class="flex items-center gap-4">
-      <a href="contactos.html" class="shiny-cta rounded-full px-5 py-2.5 text-[15px]" style="font-weight:500"><span>Pedir orçamento</span></a>
-      <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false" class="nav-link lg:hidden">
+    <div class="flex shrink-0 items-center gap-3 sm:gap-4">
+      <a href="contactos.html" class="shiny-cta rounded-full px-4 py-3 text-[13px] sm:px-5 sm:text-[15px]" style="font-weight:500"><span>Pedir orçamento</span></a>
+      <!-- p-2 -m-2: sobe a area de toque de 24x24 para 40x40 sem deslocar o icone
+           (a margem negativa devolve ao layout o espaco que o padding ocupou). -->
+      <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" class="nav-link -m-2 inline-flex items-center justify-center p-2 lg:hidden">
         <i data-lucide="menu" class="icon-menu h-6 w-6"></i>
         <i data-lucide="x" class="icon-close h-6 w-6"></i>
       </button>
@@ -73,8 +79,10 @@
   </div>
   <div id="mobile-menu" class="menu-collapse grid border-t border-black/5 bg-white lg:hidden">
     <div class="overflow-hidden">
-      <div class="flex flex-col gap-1 px-6 py-4 text-carvao">
-        <a href="index.html" class="py-2 text-[15px]">Início</a><a href="servicos.html" class="py-2 text-[15px]">Serviços</a><a href="empresas.html" class="py-2 text-[15px]">Empresas</a><a href="sobre-nos.html" class="py-2 text-[15px]">Sobre Nós</a><a href="contactos.html" class="py-2 text-[15px]">Contactos</a>
+      <!-- py-3 + text-[16px] da ~44px de altura por item (o minimo de area de toque);
+           os separadores dao alvos visualmente distintos em vez de 5 linhas encostadas. -->
+      <div class="flex flex-col divide-y divide-black/5 px-4 py-2 text-carvao sm:px-6">
+        <a href="index.html" class="py-3 text-[16px]">Início</a><a href="servicos.html" class="py-3 text-[16px]">Serviços</a><a href="empresas.html" class="py-3 text-[16px]">Empresas</a><a href="sobre-nos.html" class="py-3 text-[16px]">Sobre Nós</a><a href="contactos.html" class="py-3 text-[16px]">Contactos</a>
       </div>
     </div>
   </div>
@@ -82,7 +90,7 @@
 
 
 <main>
-  <section class="bg-bege pt-36 pb-16">
+  <section class="bg-bege pt-28 pb-12 sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
     <div class="mx-auto max-w-[1280px] px-6 lg:px-10">
       <p class="text-sm uppercase tracking-[0.14em] text-laranja" style="font-weight:500">Sobre nós</p>
       <h1 class="mt-4 max-w-3xl text-[36px] leading-tight lg:text-[48px]">Mais de duas décadas a apoiar empresas com soluções tecnológicas.</h1>
@@ -90,43 +98,47 @@
     </div>
   </section>
 
-  <section class="relative overflow-hidden py-20">
-    <img src="assets/logo-icone.png" aria-hidden="true" alt="" class="pointer-events-none absolute -right-24 -top-16 h-[460px] w-[460px] rotate-6 object-contain opacity-[0.05]" />
-    <div class="relative mx-auto grid max-w-[1280px] items-center gap-14 px-6 lg:grid-cols-2 lg:px-10">
-      <img src="assets/Entrada.jpg" alt="Instalações da Pedrosas Informática" loading="lazy" class="reveal-zoom h-[440px] w-full rounded-3xl object-cover" />
+  <section class="relative overflow-hidden py-12 sm:py-16 lg:py-20">
+    <!-- hidden abaixo de lg: em mobile este elemento de 460x460 cobria toda a coluna de
+         texto e os 140KB do PNG eram descarregados para um fundo a 5% de opacidade. -->
+    <img src="assets/logo-icone.png" aria-hidden="true" alt="" loading="lazy" class="pointer-events-none absolute -right-24 -top-16 hidden h-[460px] w-[460px] rotate-6 object-contain opacity-[0.05] lg:block" />
+    <div class="relative mx-auto grid max-w-[1280px] items-center gap-8 px-6 sm:gap-14 lg:grid-cols-2 lg:px-10">
+      <img src="assets/Entrada.jpg" width="2000" height="1500" alt="Instalações da Pedrosas Informática" loading="lazy" class="reveal-zoom h-56 w-full rounded-3xl object-cover sm:h-80 lg:h-[440px]" />
       <div class="reveal">
         <h2 class="text-[30px] leading-tight lg:text-[36px]">Uma equipa que conhece a sua empresa</h2>
         <p class="mt-5 leading-relaxed text-carvao/75">Começámos como uma pequena loja de informática e somos hoje um parceiro tecnológico completo, com laboratório próprio de reparação e técnicos especializados em infraestrutura, redes e segurança.</p>
         <p class="mt-4 leading-relaxed text-carvao/75">Acreditamos que a melhor tecnologia é a que funciona sem dar nas vistas. Por isso apostamos em manutenção preventiva, comunicação clara e respostas rápidas.</p>
-        <div class="mt-8 grid grid-cols-3 gap-6">
-          <div><p class="text-[32px] text-laranja" style="font-weight:600"><span data-count="1998" data-start="1965">0</span></p><p class="mt-1 text-sm text-carvao/60">Ano de fundação</p></div>
-          <div><p class="text-[32px] text-laranja" style="font-weight:600"><span data-count="28">0</span></p><p class="mt-1 text-sm text-carvao/60">Anos de experiência</p></div>
-          <div><p class="text-[32px] text-laranja" style="font-weight:600"><span data-count="500" data-suffix="+">0</span></p><p class="mt-1 text-sm text-carvao/60">Empresas apoiadas</p></div>
+        <!-- gap-3 + text-xs em mobile: com gap-6 cada coluna ficava com 93px e as tres
+             legendas quebravam todas em 2 linhas ("experiência" sozinha na segunda). -->
+        <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-6">
+          <div><p class="text-[28px] text-laranja sm:text-[32px]" style="font-weight:600"><span data-count="1998" data-start="1965">0</span></p><p class="mt-1 text-xs text-carvao/60 sm:text-sm">Ano de fundação</p></div>
+          <div><p class="text-[28px] text-laranja sm:text-[32px]" style="font-weight:600"><span data-count="28">0</span></p><p class="mt-1 text-xs text-carvao/60 sm:text-sm">Anos de experiência</p></div>
+          <div><p class="text-[28px] text-laranja sm:text-[32px]" style="font-weight:600"><span data-count="500" data-suffix="+">0</span></p><p class="mt-1 text-xs text-carvao/60 sm:text-sm">Empresas apoiadas</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-bege py-20">
+  <section class="bg-bege py-12 sm:py-16 lg:py-20">
     <div class="mx-auto max-w-[1280px] px-6 lg:px-10">
       <h2 class="reveal text-[30px] leading-tight lg:text-[36px]">Os nossos valores</h2>
-      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="group reveal card-hover rounded-2xl bg-white p-7" style="transition-delay:0ms">
+      <div class="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+        <div class="group reveal card-hover rounded-2xl bg-white p-6 sm:p-7" style="transition-delay:0ms">
           <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="handshake" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Proximidade</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Conhecemos os nossos clientes pelo nome e estamos a uma chamada de distância.</p>
         </div>
-        <div class="group reveal card-hover rounded-2xl bg-white p-7" style="transition-delay:70ms">
+        <div class="group reveal card-hover rounded-2xl bg-white p-6 sm:p-7" style="transition-delay:70ms">
           <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="compass" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Rigor técnico</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Diagnósticos honestos e soluções dimensionadas para a realidade de cada empresa.</p>
         </div>
-        <div class="group reveal card-hover rounded-2xl bg-white p-7" style="transition-delay:140ms">
+        <div class="group reveal card-hover rounded-2xl bg-white p-6 sm:p-7" style="transition-delay:140ms">
           <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="file-text" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Transparência</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Propostas claras, sem custos escondidos nem serviços desnecessários.</p>
         </div>
-        <div class="group reveal card-hover rounded-2xl bg-white p-7" style="transition-delay:210ms">
+        <div class="group reveal card-hover rounded-2xl bg-white p-6 sm:p-7" style="transition-delay:210ms">
           <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="refresh-cw" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Continuidade</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Acompanhamos a infraestrutura ao longo do tempo, não apenas na instalação.</p>
@@ -135,7 +147,7 @@
     </div>
   </section>
 
-  <section class="relative overflow-hidden bg-laranja py-16 text-white">
+  <section class="relative overflow-hidden bg-laranja py-12 text-white sm:py-16">
     <div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white opacity-[0.06] blur-2xl"></div>
     <div class="relative mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-6 text-center lg:flex-row lg:justify-between lg:px-10 lg:text-left">
       <div class="reveal-left">
@@ -150,41 +162,44 @@
 
 <footer class="bg-carvao text-white/70">
   <div class="mx-auto max-w-[1280px] px-6 py-16 lg:px-10">
-    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-8 md:grid-cols-2 md:gap-12 lg:grid-cols-4">
       <div>
         <div class="flex items-center gap-3 text-white">
           <img src="assets/logo-branco.png" alt="Pedrosas Informática, Lda." class="h-20 w-auto object-contain" />
         </div>
         <p class="mt-4 max-w-xs text-sm leading-relaxed">Soluções informáticas para empresas desde 1998. Consultoria, infraestrutura e assistência técnica de proximidade.</p>
-        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-laranja hover:bg-laranja hover:text-white"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="mt-6 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-laranja hover:bg-laranja hover:text-white"><i data-lucide="facebook" class="h-4 w-4"></i></a>
       </div>
       <div>
         <h4 class="text-sm uppercase tracking-wider text-white">Navegação</h4>
         <ul class="mt-4 space-y-2 text-sm">
-          <li><a class="transition-colors hover:text-laranja" href="index.html">Início</a></li>
-          <li><a class="transition-colors hover:text-laranja" href="servicos.html">Serviços</a></li>
-          <li><a class="transition-colors hover:text-laranja" href="empresas.html">Empresas</a></li>
-          <li><a class="transition-colors hover:text-laranja" href="sobre-nos.html">Sobre Nós</a></li>
-          <li><a class="transition-colors hover:text-laranja" href="contactos.html">Contactos</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="index.html">Início</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html">Serviços</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="empresas.html">Empresas</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="sobre-nos.html">Sobre Nós</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="contactos.html">Contactos</a></li>
         </ul>
       </div>
       <div>
         <h4 class="text-sm uppercase tracking-wider text-white">Serviços</h4>
         <ul class="mt-4 space-y-2 text-sm">
-          <li>Consultoria Técnica</li>
-          <li>Infraestrutura & Segurança</li>
-          <li>Software de Gestão</li>
-          <li>Equipamentos Empresariais</li>
-          <li>Reparação de Equipamentos</li>
-          <li>Assistência Técnica</li>
+          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#consultoria-tecnica">Consultoria Técnica</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#infraestrutura-e-seguranca">Infraestrutura &amp; Segurança</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#software-de-gestao">Software de Gestão</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#equipamentos-empresariais">Equipamentos Empresariais</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#reparacao-de-equipamentos">Reparação de Equipamentos</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#assistencia-tecnica">Assistência Técnica</a></li>
         </ul>
       </div>
       <div>
         <h4 class="text-sm uppercase tracking-wider text-white">Contactos</h4>
         <ul class="mt-4 space-y-3 text-sm">
           <li class="flex gap-3"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-laranja"></i><span>R. 1º de Maio 27<br />2615-322 Alverca do Ribatejo</span></li>
-          <li class="flex gap-3"><i data-lucide="phone" class="mt-0.5 h-4 w-4 shrink-0 text-laranja"></i><a class="transition-colors hover:text-laranja" href="tel:+351219575540">+351 21 957 5540</a></li>
-          <li class="flex gap-3"><i data-lucide="mail" class="mt-0.5 h-4 w-4 shrink-0 text-laranja"></i><a class="transition-colors hover:text-laranja" href="mailto:geral@pedrosas.pt">geral@pedrosas.pt</a></li>
+          <!-- -my-3 + py-3.5: leva a area de toque dos ~20px da linha de texto para ~48px
+               (o telefone e a accao mais valiosa do site em mobile) sem alterar o ritmo
+               da lista — a margem negativa devolve ao layout o espaco do padding. -->
+          <li class="flex gap-3"><i data-lucide="phone" class="mt-0.5 h-4 w-4 shrink-0 text-laranja"></i><a class="-my-3 inline-block py-3.5 transition-colors hover:text-laranja" href="tel:+351219575540">+351 21 957 5540</a></li>
+          <li class="flex gap-3"><i data-lucide="mail" class="mt-0.5 h-4 w-4 shrink-0 text-laranja"></i><a class="-my-3 inline-block py-3.5 transition-colors hover:text-laranja" href="mailto:geral@pedrosas.pt">geral@pedrosas.pt</a></li>
           <li class="flex gap-3"><i data-lucide="clock" class="mt-0.5 h-4 w-4 shrink-0 text-laranja"></i><span>Seg–Sex · 09h00–18h00</span></li>
         </ul>
       </div>
@@ -197,7 +212,7 @@
 <!-- Botao flutuante de WhatsApp. NOTA: numero de telefone da empresa; confirmar se esta linha tem WhatsApp Business ativo antes do lançamento. -->
 <a href="https://wa.me/351219575540" target="_blank" rel="noopener"
    aria-label="Falar connosco no WhatsApp"
-   class="wa-btn fixed bottom-6 right-6 z-[100] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-6px_rgba(37,211,102,.6)] transition-transform duration-300 hover:scale-110">
+   class="wa-btn z-[100] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-6px_rgba(37,211,102,.6)] transition-transform duration-300 hover:scale-110">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-7 w-7"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.465 3.488"/></svg>
 </a>
 
@@ -209,11 +224,28 @@
 
   var mb = document.getElementById('menu-btn');
   var mm = document.getElementById('mobile-menu');
+  var navEl = document.getElementById('navbar');
   if (mb && mm) {
-    mb.addEventListener('click', function(){
-      var open = mm.classList.toggle('is-open');
+    function setMenu(open){
+      mm.classList.toggle('is-open', open);
       mb.classList.toggle('is-open', open);
       mb.setAttribute('aria-expanded', open);
+      mb.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      // O painel do menu e sempre branco. Na homepage a barra so fica solida a partir
+      // de 20px de scroll, por isso abrir o menu no topo deixava um rectangulo branco
+      // suspenso sob uma barra transparente. Enquanto o menu esta aberto forcamos a
+      // barra a solida; ao fechar, devolvemos o estado que corresponde ao scroll atual.
+      if (navEl) {
+        if (open) navEl.classList.add('navbar-solid');
+        else if (typeof onScroll === 'function') onScroll();
+      }
+    }
+    mb.addEventListener('click', function(){ setMenu(!mm.classList.contains('is-open')); });
+    document.addEventListener('click', function(e){
+      if (mm.classList.contains('is-open') && !e.target.closest('#navbar')) setMenu(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && mm.classList.contains('is-open')) { setMenu(false); mb.focus(); }
     });
   }
 

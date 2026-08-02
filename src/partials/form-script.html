@@ -12,7 +12,10 @@
       btn.disabled = false;
       form.reset();
       success.classList.add('is-open');
-      setTimeout(function(){ success.classList.remove('is-open'); }, 4000);
+      // 8s (era 4s) e scroll ate a mensagem: em mobile a confirmacao fica abaixo do
+      // botao e, com o teclado virtual aberto, o utilizador podia nunca chegar a ve-la.
+      success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      setTimeout(function(){ success.classList.remove('is-open'); }, 8000);
     }, 900);
     return false;
   }
