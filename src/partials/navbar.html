@@ -1,18 +1,19 @@
 <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300{{NAVBAR_CLASS}}">
   <div class="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-10">
-    <!-- Logo a h-11 em mobile (~85px de largura com o racio 1.93 do ficheiro): a h-16
-         ocupava ~123px e, somado ao CTA e ao botao de menu, a barra deixava de caber
-         em ecras de 360px. -->
+    <!-- Alturas em .navbar-logo (input.css) e nao nas classes h-11/h-14/h-16 anteriores:
+         o logotipo Pedrosas IT tem racio 3.44 contra 1.93 do anterior, por isso a mesma
+         altura daria uma marca larga demais. A 34px em mobile ocupa ~117px e a barra
+         continua a caber em ecras de 360px, somados o CTA e o botao de menu. -->
     <a href="index.html" class="flex items-center gap-3">
-      <img src="assets/logo.png" alt="Pedrosas Informática, Lda." class="logo-escuro h-11 w-auto object-contain sm:h-14 lg:h-16" />
-      <img src="assets/logo-branco.png" alt="Pedrosas Informática, Lda." class="logo-claro h-11 w-auto object-contain sm:h-14 lg:h-16" />
+      <img src="assets/logo-it-escuro.png" alt="Pedrosas IT — Soluções Tecnológicas Empresariais" class="logo-escuro navbar-logo w-auto object-contain" />
+      <img src="assets/logo-it-claro.png" alt="Pedrosas IT — Soluções Tecnológicas Empresariais" class="logo-claro navbar-logo w-auto object-contain" />
     </a>
     <nav class="hidden items-center gap-8 lg:flex">
-      <a href="index.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Início</a>
-      <a href="servicos.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Serviços</a>
-      <a href="empresas.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Empresas</a>
-      <a href="sobre-nos.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Sobre Nós</a>
-      <a href="contactos.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Contactos</a>
+      <a href="index.html" class="nav-link text-[15px] transition-colors hover:text-azul">Início</a>
+      <a href="servicos.html" class="nav-link text-[15px] transition-colors hover:text-azul">Serviços</a>
+      <a href="empresas.html" class="nav-link text-[15px] transition-colors hover:text-azul">Empresas</a>
+      <a href="sobre-nos.html" class="nav-link text-[15px] transition-colors hover:text-azul">Sobre Nós</a>
+      <a href="contactos.html" class="nav-link text-[15px] transition-colors hover:text-azul">Contactos</a>
     </nav>
     <div class="flex shrink-0 items-center gap-3 sm:gap-4">
       <!-- inline-flex items-center justify-center: os restantes CTAs do site (hero,

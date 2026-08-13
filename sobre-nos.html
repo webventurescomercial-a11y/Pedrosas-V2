@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#141210" />
+<meta name="theme-color" content="#222a31" />
 <title>Sobre Nós | Pedrosas Informática</title>
 <meta name="description" content="Fundada em 1998, a Pedrosas Informática apoia empresas portuguesas com soluções tecnológicas de proximidade." />
 <meta property="og:title" content="Sobre Nós | Pedrosas Informática" />
@@ -20,12 +20,12 @@
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Pedrosas Informática, Lda.",
-  "image": "https://www.pedrosas.pt/assets/logo.png",
+  "image": "https://www.pedrosas.pt/assets/logo-it.png",
   "url": "https://www.pedrosas.pt/",
   "telephone": "+351219575540",
   "email": "geral@pedrosas.pt",
   "foundingDate": "1998",
-  "description": "Consultoria, servidores, software de gestão, assistência técnica e segurança de dados para empresas. Pedrosas Informática, desde 1998.",
+  "description": "Suporte técnico, gestão de servidores, segurança de dados, redes e cópias de segurança para empresas. Pedrosas Informática, desde 1998.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "R. 1º de Maio 27",
@@ -53,19 +53,20 @@
 
 <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 navbar-solid">
   <div class="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-10">
-    <!-- Logo a h-11 em mobile (~85px de largura com o racio 1.93 do ficheiro): a h-16
-         ocupava ~123px e, somado ao CTA e ao botao de menu, a barra deixava de caber
-         em ecras de 360px. -->
+    <!-- Alturas em .navbar-logo (input.css) e nao nas classes h-11/h-14/h-16 anteriores:
+         o logotipo Pedrosas IT tem racio 3.44 contra 1.93 do anterior, por isso a mesma
+         altura daria uma marca larga demais. A 34px em mobile ocupa ~117px e a barra
+         continua a caber em ecras de 360px, somados o CTA e o botao de menu. -->
     <a href="index.html" class="flex items-center gap-3">
-      <img src="assets/logo.png" alt="Pedrosas Informática, Lda." class="logo-escuro h-11 w-auto object-contain sm:h-14 lg:h-16" />
-      <img src="assets/logo-branco.png" alt="Pedrosas Informática, Lda." class="logo-claro h-11 w-auto object-contain sm:h-14 lg:h-16" />
+      <img src="assets/logo-it-escuro.png" alt="Pedrosas IT — Soluções Tecnológicas Empresariais" class="logo-escuro navbar-logo w-auto object-contain" />
+      <img src="assets/logo-it-claro.png" alt="Pedrosas IT — Soluções Tecnológicas Empresariais" class="logo-claro navbar-logo w-auto object-contain" />
     </a>
     <nav class="hidden items-center gap-8 lg:flex">
-      <a href="index.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Início</a>
-      <a href="servicos.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Serviços</a>
-      <a href="empresas.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Empresas</a>
-      <a href="sobre-nos.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Sobre Nós</a>
-      <a href="contactos.html" class="nav-link text-[15px] transition-colors hover:text-laranja">Contactos</a>
+      <a href="index.html" class="nav-link text-[15px] transition-colors hover:text-azul">Início</a>
+      <a href="servicos.html" class="nav-link text-[15px] transition-colors hover:text-azul">Serviços</a>
+      <a href="empresas.html" class="nav-link text-[15px] transition-colors hover:text-azul">Empresas</a>
+      <a href="sobre-nos.html" class="nav-link text-[15px] transition-colors hover:text-azul">Sobre Nós</a>
+      <a href="contactos.html" class="nav-link text-[15px] transition-colors hover:text-azul">Contactos</a>
     </nav>
     <div class="flex shrink-0 items-center gap-3 sm:gap-4">
       <!-- inline-flex items-center justify-center: os restantes CTAs do site (hero,
@@ -93,9 +94,9 @@
 
 
 <main>
-  <section class="bg-bege pt-28 pb-12 sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
+  <section class="bg-nevoa pt-28 pb-12 sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
     <div class="mx-auto max-w-[1280px] px-6 lg:px-10">
-      <p class="text-sm uppercase tracking-[0.14em] text-laranja" style="font-weight:500">Sobre nós</p>
+      <p class="text-sm uppercase tracking-[0.14em] text-azul" style="font-weight:500">Sobre nós</p>
       <h1 class="mt-4 max-w-3xl text-[36px] leading-tight lg:text-[48px]">Mais de duas décadas a apoiar empresas com soluções tecnológicas.</h1>
       <p class="mt-5 max-w-2xl leading-relaxed text-carvao/75">Fundada em 1998, a Pedrosas Informática cresceu ao lado dos seus clientes, sempre com a mesma filosofia: proximidade, rigor técnico e soluções que duram.</p>
     </div>
@@ -104,7 +105,7 @@
   <section class="relative overflow-hidden py-12 sm:py-16 lg:py-20">
     <!-- hidden abaixo de lg: em mobile este elemento de 460x460 cobria toda a coluna de
          texto e os 140KB do PNG eram descarregados para um fundo a 5% de opacidade. -->
-    <img src="assets/logo-icone.png" aria-hidden="true" alt="" loading="lazy" class="pointer-events-none absolute -right-24 -top-16 hidden h-[460px] w-[460px] rotate-6 object-contain opacity-[0.05] lg:block" />
+    <img src="assets/logo-it-icone.png" aria-hidden="true" alt="" loading="lazy" class="pointer-events-none absolute -right-24 -top-16 hidden h-[460px] w-[460px] rotate-6 object-contain opacity-[0.05] lg:block" />
     <div class="relative mx-auto grid max-w-[1280px] items-center gap-8 px-6 sm:gap-14 lg:grid-cols-2 lg:px-10">
       <img src="assets/Entrada.jpg" width="2000" height="1500" alt="Instalações da Pedrosas Informática" loading="lazy" class="reveal-zoom h-56 w-full rounded-3xl object-cover sm:h-80 lg:h-[440px]" />
       <div class="reveal">
@@ -114,35 +115,35 @@
         <!-- gap-3 + text-xs em mobile: com gap-6 cada coluna ficava com 93px e as tres
              legendas quebravam todas em 2 linhas ("experiência" sozinha na segunda). -->
         <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-6">
-          <div><p class="text-[28px] text-laranja sm:text-[32px]" style="font-weight:600"><span data-count="1998" data-start="1965">0</span></p><p class="mt-1 text-xs text-carvao/60 sm:text-sm">Ano de fundação</p></div>
-          <div><p class="text-[28px] text-laranja sm:text-[32px]" style="font-weight:600"><span data-count="28">0</span></p><p class="mt-1 text-xs text-carvao/60 sm:text-sm">Anos de experiência</p></div>
-          <div><p class="text-[28px] text-laranja sm:text-[32px]" style="font-weight:600"><span data-count="500" data-suffix="+">0</span></p><p class="mt-1 text-xs text-carvao/60 sm:text-sm">Empresas apoiadas</p></div>
+          <div><p class="text-[28px] text-azul sm:text-[32px]" style="font-weight:600"><span data-count="1998" data-start="1965">0</span></p><p class="mt-1 text-xs text-carvao/60 sm:text-sm">Ano de fundação</p></div>
+          <div><p class="text-[28px] text-azul sm:text-[32px]" style="font-weight:600"><span data-count="28">0</span></p><p class="mt-1 text-xs text-carvao/60 sm:text-sm">Anos de experiência</p></div>
+          <div><p class="text-[28px] text-azul sm:text-[32px]" style="font-weight:600"><span data-count="500" data-suffix="+">0</span></p><p class="mt-1 text-xs text-carvao/60 sm:text-sm">Empresas apoiadas</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-bege py-12 sm:py-16 lg:py-20">
+  <section class="bg-nevoa py-12 sm:py-16 lg:py-20">
     <div class="mx-auto max-w-[1280px] px-6 lg:px-10">
       <h2 class="reveal text-[30px] leading-tight lg:text-[36px]">Os nossos valores</h2>
       <div class="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
         <div class="group reveal card-hover rounded-2xl bg-white p-6 sm:p-7" style="transition-delay:0ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="handshake" class="h-5 w-5"></i></span>
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-nevoa text-azul transition-colors duration-300 group-hover:bg-azul group-hover:text-white"><i data-lucide="handshake" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Proximidade</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Conhecemos os nossos clientes pelo nome e estamos a uma chamada de distância.</p>
         </div>
         <div class="group reveal card-hover rounded-2xl bg-white p-6 sm:p-7" style="transition-delay:70ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="compass" class="h-5 w-5"></i></span>
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-nevoa text-azul transition-colors duration-300 group-hover:bg-azul group-hover:text-white"><i data-lucide="compass" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Rigor técnico</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Diagnósticos honestos e soluções dimensionadas para a realidade de cada empresa.</p>
         </div>
         <div class="group reveal card-hover rounded-2xl bg-white p-6 sm:p-7" style="transition-delay:140ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="file-text" class="h-5 w-5"></i></span>
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-nevoa text-azul transition-colors duration-300 group-hover:bg-azul group-hover:text-white"><i data-lucide="file-text" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Transparência</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Propostas claras, sem custos escondidos nem serviços desnecessários.</p>
         </div>
         <div class="group reveal card-hover rounded-2xl bg-white p-6 sm:p-7" style="transition-delay:210ms">
-          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-bege text-laranja transition-colors duration-300 group-hover:bg-laranja group-hover:text-white"><i data-lucide="refresh-cw" class="h-5 w-5"></i></span>
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-nevoa text-azul transition-colors duration-300 group-hover:bg-azul group-hover:text-white"><i data-lucide="refresh-cw" class="h-5 w-5"></i></span>
           <h3 class="mt-5 text-[18px]">Continuidade</h3>
           <p class="mt-2 text-sm leading-relaxed text-carvao/70">Acompanhamos a infraestrutura ao longo do tempo, não apenas na instalação.</p>
         </div>
@@ -150,14 +151,14 @@
     </div>
   </section>
 
-  <section class="relative overflow-hidden bg-laranja py-12 text-white sm:py-16">
+  <section class="relative overflow-hidden bg-azul py-12 text-white sm:py-16">
     <div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white opacity-[0.06] blur-2xl"></div>
     <div class="relative mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-6 text-center lg:flex-row lg:justify-between lg:px-10 lg:text-left">
       <div class="reveal-left">
         <h2 class="text-[28px] lg:text-[34px]">Precisa de apoio técnico?</h2>
         <p class="mt-2 text-white/85">Estamos prontos para ajudar.</p>
       </div>
-      <a href="contactos.html" class="reveal-right group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] text-laranja transition-transform hover:scale-[1.03]" style="font-weight:500">Pedir orçamento <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
+      <a href="contactos.html" class="reveal-right group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] text-azul transition-transform hover:scale-[1.03]" style="font-weight:500">Pedir orçamento <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"></i></a>
     </div>
   </section>
 
@@ -168,42 +169,41 @@
     <div class="grid gap-8 md:grid-cols-2 md:gap-12 lg:grid-cols-4">
       <div>
         <div class="flex items-center gap-3 text-white">
-          <img src="assets/logo-branco.png" alt="Pedrosas Informática, Lda." class="h-20 w-auto object-contain" />
+          <img src="assets/logo-it-claro.png" alt="Pedrosas IT — Soluções Tecnológicas Empresariais" class="footer-logo w-auto object-contain" />
         </div>
         <p class="mt-4 max-w-xs text-sm leading-relaxed">Soluções informáticas para empresas desde 1998. Consultoria, infraestrutura e assistência técnica de proximidade.</p>
-        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="mt-6 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-laranja hover:bg-laranja hover:text-white"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="mt-6 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-azul hover:bg-azul hover:text-white"><i data-lucide="facebook" class="h-4 w-4"></i></a>
       </div>
       <div>
         <h4 class="text-sm uppercase tracking-wider text-white">Navegação</h4>
         <ul class="mt-4 space-y-2 text-sm">
-          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="index.html">Início</a></li>
-          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html">Serviços</a></li>
-          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="empresas.html">Empresas</a></li>
-          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="sobre-nos.html">Sobre Nós</a></li>
-          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="contactos.html">Contactos</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-azul" href="index.html">Início</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-azul" href="servicos.html">Serviços</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-azul" href="empresas.html">Empresas</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-azul" href="sobre-nos.html">Sobre Nós</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-azul" href="contactos.html">Contactos</a></li>
         </ul>
       </div>
       <div>
         <h4 class="text-sm uppercase tracking-wider text-white">Serviços</h4>
         <ul class="mt-4 space-y-2 text-sm">
-          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#consultoria-tecnica">Consultoria Técnica</a></li>
-          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#infraestrutura-e-seguranca">Infraestrutura &amp; Segurança</a></li>
-          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#software-de-gestao">Software de Gestão</a></li>
-          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#equipamentos-empresariais">Equipamentos Empresariais</a></li>
-          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#reparacao-de-equipamentos">Reparação de Equipamentos</a></li>
-          <li><a class="inline-block py-1 transition-colors hover:text-laranja" href="servicos.html#assistencia-tecnica">Assistência Técnica</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-azul" href="servicos.html#suporte-tecnico-especializado">Suporte Técnico e Especializado</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-azul" href="servicos.html#gestao-de-sistemas-servidores">Gestão de Sistemas e Servidores</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-azul" href="servicos.html#seguranca-de-dados">Segurança de Dados</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-azul" href="servicos.html#redes-e-infraestruturas">Redes e Infraestruturas</a></li>
+          <li><a class="inline-block py-1 transition-colors hover:text-azul" href="servicos.html#copias-de-seguranca-recuperacao">Cópias de Segurança e Recuperação</a></li>
         </ul>
       </div>
       <div>
         <h4 class="text-sm uppercase tracking-wider text-white">Contactos</h4>
         <ul class="mt-4 space-y-3 text-sm">
-          <li class="flex gap-3"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-laranja"></i><span>R. 1º de Maio 27<br />2615-322 Alverca do Ribatejo</span></li>
+          <li class="flex gap-3"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-azul"></i><span>R. 1º de Maio 27<br />2615-322 Alverca do Ribatejo</span></li>
           <!-- -my-3 + py-3.5: leva a area de toque dos ~20px da linha de texto para ~48px
                (o telefone e a accao mais valiosa do site em mobile) sem alterar o ritmo
                da lista — a margem negativa devolve ao layout o espaco do padding. -->
-          <li class="flex gap-3"><i data-lucide="phone" class="mt-0.5 h-4 w-4 shrink-0 text-laranja"></i><a class="-my-3 inline-block py-3.5 transition-colors hover:text-laranja" href="tel:+351219575540">+351 21 957 5540</a></li>
-          <li class="flex gap-3"><i data-lucide="mail" class="mt-0.5 h-4 w-4 shrink-0 text-laranja"></i><a class="-my-3 inline-block py-3.5 transition-colors hover:text-laranja" href="mailto:geral@pedrosas.pt">geral@pedrosas.pt</a></li>
-          <li class="flex gap-3"><i data-lucide="clock" class="mt-0.5 h-4 w-4 shrink-0 text-laranja"></i><span>Seg–Sex · 09h00–18h00</span></li>
+          <li class="flex gap-3"><i data-lucide="phone" class="mt-0.5 h-4 w-4 shrink-0 text-azul"></i><a class="-my-3 inline-block py-3.5 transition-colors hover:text-azul" href="tel:+351219575540">+351 21 957 5540</a></li>
+          <li class="flex gap-3"><i data-lucide="mail" class="mt-0.5 h-4 w-4 shrink-0 text-azul"></i><a class="-my-3 inline-block py-3.5 transition-colors hover:text-azul" href="mailto:geral@pedrosas.pt">geral@pedrosas.pt</a></li>
+          <li class="flex gap-3"><i data-lucide="clock" class="mt-0.5 h-4 w-4 shrink-0 text-azul"></i><span>Seg–Sex · 09h00–18h00</span></li>
         </ul>
       </div>
     </div>
